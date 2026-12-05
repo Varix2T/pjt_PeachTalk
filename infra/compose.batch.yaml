@@ -1,0 +1,46 @@
+# S15P31C109-173: merge with the CURRENT deployed Compose, not a stale local copy.
+# Adds only batch. Never run an unqualified "up", "down", or "--remove-orphans".
+# TTS is independent; enable schedules only after targeted AI/FCM validation.
+# After deployment coordination and DB checks: up -d --no-deps batch
+# One instance only: current business code does not claim plans across replicas.
+services:
+  batch:
+    profiles: ["batch"]
+    image: ${BATCH_IMAGE:?Set a verified Batch image ID}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      # With both crons disabled, a non-web app otherwise exits successfully.
+      SPRING_MAIN_KEEPALIVE: "true"
+      SPRING_CONFIG_IMPORT: file:/run/secrets/batch/batch.properties
+      AI_CLIENT: fastapi
+      AI_BASE_URL: http://ai:8000
+      PUSH_CLIENT: ${BATCH_PUSH_CLIENT:-fake}
+      FCM_SERVICE_ACCOUNT_FILE: /run/secrets/batch/fcm.json
+      # spring.batch.job.enabled=false does NOT disable @Scheduled.
+      PEACHTALK_PROACTIVE_SCANCRON: ${BATCH_SCAN_CRON:--}
+      PEACHTALK_PROACTIVE_SENDCRON: ${BATCH_SEND_CRON:--}
+      PEACHTALK_PROACTIVE_ZONE: Asia/Seoul
+    volumes:
+      # Dedicated Batch directory only: never mount the shared services secret directory.
+      # batch.properties required; fcm.json required only when PUSH_CLIENT=fcm.
+      - type: bind
+        source: ${BATCH_SECRETS_DIR:?Set the dedicated Batch secrets directory}
+        target: /run/secrets/batch
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - data
+      - application
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

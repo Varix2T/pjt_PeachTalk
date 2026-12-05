@@ -1,0 +1,102 @@
+# PeachTalk 로컬 DB 검증용 초안
+
+# PostgreSQL·pgvector 버전은 AI 담당자가 제시한 검증값이며 팀 최종 확정 전이다.
+# 현재 계정·비밀번호는 로컬 테스트 전용이며 공용 서버에 사용하지 않는다.
+
+# Redis 7.4는 로컬 검증용 제안값이며 팀 최종 확정 전이다.
+# Redis는 호스트 포트를 공개하지 않는다.
+# 현재 인증 미설정이며 공용 서버 배포용 설정이 아니다.
+
+# 저장소 최상위 폴더의 Git Bash에서 실행:
+# docker compose -f ./infra/compose.local.yaml up -d
+
+# 종료 — 데이터 볼륨은 유지:
+# docker compose -f ./infra/compose.local.yaml down
+
+# 주의: down -v는 데이터 볼륨까지 삭제하므로 일반 종료에 사용하지 않는다.
+
+name: peachtalk-local
+x-redis-image: &redis-image redis:7.4
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: peachtalk
+      POSTGRES_USER: peachtalk
+      POSTGRES_PASSWORD: peachtalk
+    ports:
+      # 127.0.0.1로 제한: 이 PC에서만 접속 가능
+      # PC에 PostgreSQL이 이미 설치되어 5432를 쓰고 있으면 DB_PORT로 바꾼다.
+      # 예: DB_PORT=15432 docker compose -f ./infra/compose.local.yaml up -d db
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      # 컨테이너를 지워도 데이터는 이 볼륨에 남는다
+      - peachtalk-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peachtalk -d peachtalk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: *redis-image
+    ports:
+      - "127.0.0.1:6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - peachtalk-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    
+  ai:
+    build:
+      context: ../ai-service
+      dockerfile: ../infra/docker/ai/Dockerfile
+    environment:
+      APP_ENV: local
+      APP_TIMEZONE: Asia/Seoul
+      DATABASE_URL: postgresql+psycopg://peachtalk:peachtalk@db:5432/peachtalk
+    ports:
+      - "127.0.0.1:${AI_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../infra/docker/backend/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: peachtalk
+      DB_USERNAME: peachtalk
+      DB_PASSWORD: peachtalk
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  peachtalk-db-data:
+  peachtalk-redis-data:

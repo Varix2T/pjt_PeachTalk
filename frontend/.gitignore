@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+.expo/
+.expo-export/
+.flow-browser-profile/
+flow-preview.png
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# expo prebuild·run:android가 app.json으로 만드는 네이티브 폴더. 설정은 app.json에만 둔다 (S15P31C109-280)
+/android/
+/ios/
+

@@ -1,0 +1,29 @@
+# Disposable CI data only. Never combine with local/prod files.
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: peachtalk_ci
+      POSTGRES_USER: peachtalk_ci
+      POSTGRES_PASSWORD: ci_only_password
+    ports:
+      - "127.0.0.1::5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peachtalk_ci -d peachtalk_ci"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4
+    ports:
+      - "127.0.0.1::6379"
+    # Override the image's /data volume for disposable CI runs.
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

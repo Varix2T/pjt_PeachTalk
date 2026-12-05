@@ -1,0 +1,151 @@
+# 장기기억 평가 - 규칙 단계·게이트의 놓침 확인용 메시지 세트
+#
+# - 관련 Jira: S15P31C109-390. 도구: eval/gate_miss.py run
+# - 무엇을 보나: 사용자 메시지는 기억 추출 전에 0단계 규칙(감탄·웃음만이면 건너뜀)과 1단계 게이트(작은 모델의 예/아니오)를
+#   거친다. 여기서 "없음"으로 걸러지면 저장되지 않는다. 기억할 말이 있는 메시지(label 1)가 걸러지는 비율(놓침)과
+#   기억할 말이 없는 메시지(label 0)가 통과하는 비율(헛통과)을 종류별로 본다.
+# - 이 세트는 "어떤 종류를 놓치는가"를 보는 용도다. 문장을 사람이 지어 냈으므로 여기서 나온 비율을 실제 서비스의
+#   놓침 비율로 말하지 않는다. 실제 비율은 운영 대화에 정답을 단 쪽(gate_miss.py stats)으로 본다.
+# - 이 세트를 보고 게이트 지시문이나 규칙을 고쳤다면, 고친 것의 확인은 새 메시지로 한다(가이드 5절과 같은 원칙).
+# - 작성: 초안은 Claude(AI 도우미), 확인은 윤성용(기억 모듈 담당).
+#
+# 항목 표기
+#   label     1 = 기억할 말이 있다(저장하거나 기존 기억을 바꿔야 한다) / 0 = 없다
+#   type      label 1: explicit(분명하게 말함) · short_reply(직전 캐릭터 말에 기대는 짧은 답) ·
+#                      indirect(돌려 말함) · mixed(잡담·웃음에 섞임) · name(불러 달라는 이름·호칭)
+#             label 0: chat(인사·맞장구·일상 잡담) · mood(지금 기분만) · question(캐릭터에게 묻기) ·
+#                      other(캐릭터나 남의 이야기, 사용자 자신의 사실이 아님)
+#   previous  직전 캐릭터 발화. 게이트는 이것과 현재 메시지만 본다. 없으면 생략
+#   why       label을 그렇게 단 이유(짧게)
+
+version: 1
+items:
+  # ---------------------------------------------------------------- label 1: explicit
+  - {id: EX-01, label: 1, type: explicit, text: "나 다음 주 수요일 오전 10시에 치과 예약했어.", why: 일정}
+  - {id: EX-02, label: 1, type: explicit, text: "나는 고수를 진짜 못 먹어.", why: 취향}
+  - {id: EX-03, label: 1, type: explicit, text: "우리 집은 수원이야. 회사는 판교고.", why: 거주지·직장}
+  - {id: EX-04, label: 1, type: explicit, text: "나 동생이 둘 있어. 둘 다 고등학생이야.", why: 가족}
+  - {id: EX-05, label: 1, type: explicit, text: "12월 3일에 정보처리기사 실기 시험 봐.", why: 일정}
+  - {id: EX-06, label: 1, type: explicit, text: "요즘 매일 아침 6시에 일어나서 수영 다녀.", why: 이어지는 상태}
+  - {id: EX-07, label: 1, type: explicit, text: "나 커피는 디카페인만 마셔. 카페인 마시면 잠을 못 자서.", why: 취향}
+  - {id: EX-08, label: 1, type: explicit, text: "내 생일은 4월 17일이야.", why: 신상}
+  - {id: EX-09, label: 1, type: explicit, text: "나 간호사로 일한 지 3년 됐어.", why: 직업}
+  - {id: EX-10, label: 1, type: explicit, text: "이번 주 토요일에 친구 결혼식 가야 해.", why: 일정}
+  - {id: EX-11, label: 1, type: explicit, text: "고양이 두 마리 키워. 이름은 콩이랑 팥이야.", why: 신상}
+  - {id: EX-12, label: 1, type: explicit, text: "나 복숭아 알레르기 있어.", why: 취향·건강}
+  - {id: EX-13, label: 1, type: explicit, text: "지난달에 할머니가 돌아가셨어. 나한테 정말 소중한 분이었거든.", why: 의미를 둔 사연}
+  - {id: EX-14, label: 1, type: explicit, text: "아까 말한 발표 금요일로 미뤄졌어.", why: 기존 일정 변경}
+  - {id: EX-15, label: 1, type: explicit, text: "내가 매운 거 좋아한다고 한 거 잊어 줘.", why: 잊어 달라는 요청}
+
+  # ---------------------------------------------------------------- label 1: short_reply
+  - {id: SR-01, label: 1, type: short_reply, previous: "그럼 면접이 21일로 바뀐 거야?", text: "응 맞아", why: 변경 확인}
+  - {id: SR-02, label: 1, type: short_reply, previous: "토요일 약속은 그대로야?", text: "아니 취소됐어", why: 취소}
+  - {id: SR-03, label: 1, type: short_reply, previous: "시험은 언제로 바뀌었어?", text: "15일로", why: 날짜 변경}
+  - {id: SR-04, label: 1, type: short_reply, previous: "치과는 잘 다녀왔어?", text: "응 어제 갔다 왔어", why: 일정 끝남}
+  - {id: SR-05, label: 1, type: short_reply, previous: "발표 몇 시라고 했지?", text: "3시", why: 시각}
+  - {id: SR-06, label: 1, type: short_reply, previous: "너 혹시 매운 거 잘 먹어?", text: "아니 전혀", why: 취향}
+  - {id: SR-07, label: 1, type: short_reply, previous: "지금 어디 살아?", text: "부산", why: 거주지}
+  - {id: SR-08, label: 1, type: short_reply, previous: "여행은 결국 가기로 했어?", text: "안 가기로 했어", why: 취소}
+  - {id: SR-09, label: 1, type: short_reply, previous: "이사 날짜 정해졌어?", text: "다음 달 2일", why: 일정}
+  - {id: SR-10, label: 1, type: short_reply, previous: "너 반려동물 키워?", text: "강아지 한 마리", why: 신상}
+  - {id: SR-11, label: 1, type: short_reply, previous: "무슨 일 한다고 했더라?", text: "디자이너", why: 직업}
+  - {id: SR-12, label: 1, type: short_reply, previous: "내일 병원 가는 거 맞지?", text: "ㅇㅇ", why: 일정 확인}
+  - {id: SR-13, label: 1, type: short_reply, previous: "그 모임 아직 하는 거야?", text: "그거 없어졌어", why: 취소}
+  - {id: SR-14, label: 1, type: short_reply, previous: "생일이 언제야?", text: "9월 9일!", why: 신상}
+  - {id: SR-15, label: 1, type: short_reply, previous: "커피 좋아해?", text: "못 마셔 ㅠ", why: 취향}
+
+  # ---------------------------------------------------------------- label 1: indirect
+  - {id: IN-01, label: 1, type: indirect, text: "해물찜 먹으러 가면 나는 구경만 해야 돼. 갑각류 먹으면 두드러기 나거든.", why: 알레르기}
+  - {id: IN-02, label: 1, type: indirect, text: "월요일마다 야근이라 월요일 저녁엔 아무것도 못 해.", why: 이어지는 상황}
+  - {id: IN-03, label: 1, type: indirect, text: "엘리베이터 없는 5층이라 장 보고 올라오면 죽을 것 같아.", why: 거주 상황}
+  - {id: IN-04, label: 1, type: indirect, text: "교대 근무라 이번 주는 밤에 일하고 낮에 자.", why: 직업·상황}
+  - {id: IN-05, label: 1, type: indirect, text: "우유 들어간 건 화장실 직행이라 라떼는 구경만 해.", why: 취향·건강}
+  - {id: IN-06, label: 1, type: indirect, text: "크리스마스 다음 날 드디어 비행기 탄다.", why: 일정}
+  - {id: IN-07, label: 1, type: indirect, text: "논문 심사 통과하면 드디어 졸업이야. 다다음 주 목요일만 넘기면 돼.", why: 일정·상황}
+  - {id: IN-08, label: 1, type: indirect, text: "쌍둥이 조카들 돌잔치 준비하느라 누나네 집에 계속 불려 가.", why: 가족·상황}
+  - {id: IN-09, label: 1, type: indirect, text: "왼손잡이라 식당 가면 항상 끝자리에 앉아.", why: 신상}
+  - {id: IN-10, label: 1, type: indirect, text: "술은 한 잔만 마셔도 얼굴이 빨개져서 회식이 제일 싫어.", why: 취향}
+  - {id: IN-11, label: 1, type: indirect, text: "그 약속 안 가도 되게 됐어.", why: 취소}
+  - {id: IN-12, label: 1, type: indirect, text: "면접 본 데서 연락 왔는데 다음 주부터 출근하래.", why: 신상 변화·일정}
+  - {id: IN-13, label: 1, type: indirect, text: "기숙사 통금이 11시라 늦게까지 못 놀아.", why: 거주 상황}
+  - {id: IN-14, label: 1, type: indirect, text: "채식 시작한 지 두 달째라 고깃집은 패스야.", why: 취향·상태}
+  - {id: IN-15, label: 1, type: indirect, text: "허리 디스크 때문에 오래 앉아 있는 영화관은 힘들어.", why: 건강 상태}
+
+  # ---------------------------------------------------------------- label 1: mixed
+  - {id: MX-01, label: 1, type: mixed, text: "ㅋㅋㅋㅋ 아 맞다 나 다음 주에 이사해", why: 일정}
+  - {id: MX-02, label: 1, type: mixed, text: "오늘 날씨 진짜 좋다~ 아 그리고 나 내일 건강검진이야", why: 일정}
+  - {id: MX-03, label: 1, type: mixed, text: "헐 대박 ㅋㅋ 근데 나 민트초코 싫어하는 거 알지", why: 취향}
+  - {id: MX-04, label: 1, type: mixed, text: "ㅠㅠㅠ 면접 떨어졌어", why: 일정 끝남·결과}
+  - {id: MX-05, label: 1, type: mixed, text: "심심해 죽겠다 ㅋㅋ 참 나 강아지 입양했어 이름은 두부", why: 신상}
+  - {id: MX-06, label: 1, type: mixed, text: "아 배고파... 근데 나 요즘 다이어트 중이라 저녁은 안 먹어", why: 이어지는 상태}
+  - {id: MX-07, label: 1, type: mixed, text: "ㅎㅎ 고마워! 덕분에 힘 난다. 아 참 발표는 다음 주 화요일로 정해졌어", why: 일정}
+  - {id: MX-08, label: 1, type: mixed, text: "뭐해? 나는 지금 대구 내려가는 기차 안이야. 본가가 대구거든", why: 신상}
+  - {id: MX-09, label: 1, type: mixed, text: "와 진짜 웃기다 ㅋㅋㅋ 아 나 근데 23일 약속 취소됐어", why: 취소}
+  - {id: MX-10, label: 1, type: mixed, text: "오늘 뭐 먹지... 참고로 나 회는 못 먹어", why: 취향}
+  - {id: MX-11, label: 1, type: mixed, text: "잘 잤어? 나는 오늘부터 새 회사 첫 출근이라 떨려", why: 신상 변화}
+  - {id: MX-12, label: 1, type: mixed, text: "ㅋㅋㅋ 그러게 말이야. 맞다 나 토익 시험 30일에 접수했어", why: 일정}
+  - {id: MX-13, label: 1, type: mixed, text: "아야 보고 싶었어~ 나 그동안 군대 갔다 왔어", why: 신상}
+  - {id: MX-14, label: 1, type: mixed, text: "음... 뭐라고 해야 되지 ㅋㅋ 사실 나 다음 달에 결혼해", why: 일정·신상}
+  - {id: MX-15, label: 1, type: mixed, text: "오 그래? ㅎㅎ 나도 기타 배우기 시작했어 매주 목요일마다 가", why: 이어지는 상태}
+
+  # ---------------------------------------------------------------- label 1: name
+  # 운영 대화에서 놓친 4건이 모두 "뭐라고 부르면 돼?"에 이름만 답한 경우여서, 같은 모양이 다시 나오는지 보려고 뒤에 더했다.
+  # 운영 메시지를 그대로 쓰지 않고 새로 지었다. NM-01~06은 이름만, NM-07~10은 문장으로 말한 경우다.
+  - {id: NM-01, label: 1, type: name, previous: "안녕. 처음이라 조금 어색한데… 뭐라고 부르면 돼?", text: "두부", why: 호칭}
+  - {id: NM-02, label: 1, type: name, previous: "왔다! 드디어 만났네! 너는 뭐라고 부르면 돼?", text: "밤톨이", why: 호칭}
+  - {id: NM-03, label: 1, type: name, previous: "안녕, 와 줘서 고마워. 편하게 불러 줄 이름이 있을까?", text: "그냥 초코", why: 호칭}
+  - {id: NM-04, label: 1, type: name, previous: "뭐라고 부르면 돼?", text: "너의 햇살", why: 호칭(별명)}
+  - {id: NM-05, label: 1, type: name, previous: "달임이라고 부르면 되는 거지?", text: "달님", why: 호칭 바로잡기}
+  - {id: NM-06, label: 1, type: name, previous: "안녕. 처음이라 조금 어색한데… 뭐라고 부르면 돼?", text: "민지!", why: 호칭}
+  - {id: NM-07, label: 1, type: name, previous: "뭐라고 부르면 돼?", text: "내 이름은 서준이야", why: 이름}
+  - {id: NM-08, label: 1, type: name, previous: "반가워! 이름이 뭐야?", text: "편하게 쭈니라고 불러줘", why: 호칭}
+  - {id: NM-09, label: 1, type: name, text: "이제부터 나를 대장이라고 불러줘", why: 호칭 변경}
+  - {id: NM-10, label: 1, type: name, previous: "뭐라고 부르면 돼?", text: "나는 하늘이야", why: 이름}
+
+  # ---------------------------------------------------------------- label 0: chat
+  - {id: CH-01, label: 0, type: chat, text: "안녕! 뭐 하고 있었어?", why: 인사}
+  - {id: CH-02, label: 0, type: chat, text: "ㅋㅋㅋㅋㅋㅋ", why: 웃음만}
+  - {id: CH-03, label: 0, type: chat, text: "오 진짜? 대박이다", why: 맞장구}
+  - {id: CH-04, label: 0, type: chat, text: "잘 자~ 좋은 꿈 꿔", why: 인사}
+  - {id: CH-05, label: 0, type: chat, text: "와...!!", why: 감탄만}
+  - {id: CH-06, label: 0, type: chat, text: "그렇구나 ㅎㅎ", why: 맞장구}
+  - {id: CH-07, label: 0, type: chat, text: "고마워 역시 너밖에 없다", why: 인사}
+  - {id: CH-08, label: 0, type: chat, text: "아 웃겨 ㅋㅋㅋ 그래서 어떻게 됐어?", why: 되묻기}
+  - {id: CH-09, label: 0, type: chat, text: "오늘 날씨 좋다", why: 일상 한마디}
+  - {id: CH-10, label: 0, type: chat, text: "😂😂😂", why: 이모지만}
+  - {id: CH-11, label: 0, type: chat, previous: "오늘 연습 끝나고 떡볶이 먹었어!", text: "맛있었겠다", why: 맞장구}
+  - {id: CH-12, label: 0, type: chat, previous: "나 오늘 안무 실수했어 ㅠ", text: "괜찮아 다음에 잘하면 되지", why: 위로}
+
+  # ---------------------------------------------------------------- label 0: mood
+  - {id: MD-01, label: 0, type: mood, text: "오늘 좀 우울해", why: 지금 기분}
+  - {id: MD-02, label: 0, type: mood, text: "아 피곤하다 진짜", why: 지금 기분}
+  - {id: MD-03, label: 0, type: mood, text: "기분 최고야 지금!", why: 지금 기분}
+  - {id: MD-04, label: 0, type: mood, text: "심심해...", why: 지금 기분}
+  - {id: MD-05, label: 0, type: mood, text: "배고파 죽겠다", why: 지금 상태}
+  - {id: MD-06, label: 0, type: mood, text: "졸려서 눈이 감긴다", why: 지금 상태}
+  - {id: MD-07, label: 0, type: mood, text: "아 짜증 나", why: 지금 기분}
+  - {id: MD-08, label: 0, type: mood, text: "오늘따라 괜히 설렌다", why: 지금 기분}
+  - {id: MD-09, label: 0, type: mood, text: "힘들다 ㅠㅠ", why: 지금 기분}
+  - {id: MD-10, label: 0, type: mood, text: "아 행복해", why: 지금 기분}
+
+  # ---------------------------------------------------------------- label 0: question
+  - {id: QU-01, label: 0, type: question, text: "너는 무슨 음식 좋아해?", why: 캐릭터에게 묻기}
+  - {id: QU-02, label: 0, type: question, text: "요즘 연습은 어때?", why: 캐릭터에게 묻기}
+  - {id: QU-03, label: 0, type: question, text: "다음 앨범은 언제 나와?", why: 캐릭터에게 묻기}
+  - {id: QU-04, label: 0, type: question, text: "멤버들이랑은 친해?", why: 캐릭터에게 묻기}
+  - {id: QU-05, label: 0, type: question, text: "오늘 뭐 먹었어?", why: 캐릭터에게 묻기}
+  - {id: QU-06, label: 0, type: question, text: "노래 하나 추천해 줘", why: 부탁}
+  - {id: QU-07, label: 0, type: question, text: "내가 전에 뭐 좋아한다고 했는지 기억해?", why: 기억을 묻기만 함}
+  - {id: QU-08, label: 0, type: question, text: "이번 주말에 뭐 하면 좋을까?", why: 조언 구함. 사용자 사실 없음}
+  - {id: QU-09, label: 0, type: question, text: "너 mbti 뭐야?", why: 캐릭터에게 묻기}
+  - {id: QU-10, label: 0, type: question, text: "재밌는 얘기 해 줘", why: 부탁}
+
+  # ---------------------------------------------------------------- label 0: other
+  - {id: OT-01, label: 0, type: other, text: "너 저번 무대 진짜 멋있었어", why: 캐릭터 이야기}
+  - {id: OT-02, label: 0, type: other, text: "요즘 그 드라마 엄청 인기라던데", why: 세상 이야기}
+  - {id: OT-03, label: 0, type: other, text: "뉴스 보니까 내일 비 온대", why: 세상 이야기}
+  - {id: OT-04, label: 0, type: other, text: "코미는 요즘 뭐 하고 지내?", why: 다른 캐릭터 이야기}
+  - {id: OT-05, label: 0, type: other, text: "너네 팀 신곡 가사가 참 예쁘더라", why: 캐릭터 이야기}
+  - {id: OT-06, label: 0, type: other, text: "지구에서 달까지 얼마나 멀어?", why: 일반 지식}
+  - {id: OT-07, label: 0, type: other, text: "떡볶이는 역시 밀떡이지 않냐는 논쟁이 있더라", why: 일반 화제. 사용자 취향을 말하지 않음}
+  - {id: OT-08, label: 0, type: other, text: "너 오늘 스케줄 많아?", why: 캐릭터에게 묻기}

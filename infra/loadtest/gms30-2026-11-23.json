@@ -1,0 +1,1612 @@
+{
+  "metrics": {
+    "characters_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 124.8029503,
+        "min": 37.008878,
+        "max": 206.779992,
+        "p(95)": 202.80653955
+      }
+    },
+    "received_replies": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 30,
+        "rate": 2.426655178363366
+      },
+      "thresholds": {
+        "count==30": {
+          "ok": true
+        }
+      }
+    },
+    "sent_messages": {
+      "thresholds": {
+        "count==30": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 30,
+        "rate": 2.426655178363366
+      }
+    },
+    "list_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 19.93754985,
+        "min": 7.216209,
+        "max": 45.235787,
+        "p(95)": 38.62997375
+      },
+      "type": "trend"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 0,
+        "rate": 1,
+        "passes": 930
+      },
+      "thresholds": {
+        "rate==1": {
+          "ok": true
+        }
+      }
+    },
+    "flow_requests": {
+      "values": {
+        "count": 240,
+        "rate": 19.41324142690693
+      },
+      "thresholds": {
+        "count==240": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "history_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 15.576917650000006,
+        "min": 4.627903,
+        "max": 35.309575,
+        "p(95)": 30.0608607
+      },
+      "type": "trend"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 857.3780606814817,
+        "min": 4.55845,
+        "max": 9064.271994,
+        "p(95)": 6991.49482825
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 270
+      }
+    },
+    "timing_anomalies": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 314512,
+        "rate": 25440.405781913963
+      },
+      "type": "counter"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.474750362962963,
+        "min": 0.001572,
+        "max": 18.897568,
+        "p(95)": 0.7623205499999993
+      }
+    },
+    "http_req_tls_handshaking": {
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "min": 0,
+        "max": 0,
+        "p(95)": 0
+      },
+      "type": "trend"
+    },
+    "negative_duration": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "count": 0
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 30,
+        "rate": 2.426655178363366
+      },
+      "thresholds": {
+        "count==30": {
+          "ok": true
+        }
+      }
+    },
+    "flow_error_rate": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 240
+      },
+      "thresholds": {
+        "rate==0": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "open_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 95.39881896666667,
+        "min": 90.99627,
+        "max": 100.041776,
+        "p(95)": 99.6677982
+      }
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 7838.978452833332,
+        "min": 6966.695176,
+        "max": 9728.982034,
+        "p(95)": 9599.7306494
+      },
+      "type": "trend"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 857.5789583185187,
+        "min": 4.627903,
+        "max": 9064.380021,
+        "p(95)": 6991.5963456
+      }
+    },
+    "login_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 172.6981946666667,
+        "min": 97.293613,
+        "max": 247.876237,
+        "p(95)": 245.27697415
+      }
+    },
+    "vus": {
+      "values": {
+        "value": 3,
+        "min": 0,
+        "max": 30
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "rate": 14426.222369852374,
+        "count": 178347
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.45227675185185184,
+        "min": 0,
+        "max": 18.862079,
+        "p(95)": 0.5075895499999998
+      }
+    },
+    "send_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 7166.970683399998,
+        "min": 6295.20663,
+        "max": 9064.380021,
+        "p(95)": 8930.185775099999
+      },
+      "type": "trend"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 857.5789583185187,
+        "min": 4.627903,
+        "max": 9064.380021,
+        "p(95)": 6991.5963456
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 30,
+        "min": 30,
+        "max": 30
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 270,
+        "rate": 21.839896605270294
+      }
+    },
+    "http_req_sending": {
+      "values": {
+        "avg": 0.030651707407407417,
+        "min": 0.004437,
+        "max": 0.853818,
+        "p(95)": 0.08389569999999999
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.17024592962962962,
+        "min": 0.016338,
+        "max": 4.698071,
+        "p(95)": 0.43705194999999974
+      }
+    }
+  },
+  "audit": {
+    "limit": 90,
+    "attempted": 90,
+    "budget_rejections": 0,
+    "calls": [
+      {
+        "call": 1,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1993.8
+      },
+      {
+        "call": 2,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1795.47
+      },
+      {
+        "call": 3,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1913.3
+      },
+      {
+        "call": 4,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1390.58
+      },
+      {
+        "call": 5,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1587.27
+      },
+      {
+        "call": 6,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1471.47
+      },
+      {
+        "call": 7,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1317.73
+      },
+      {
+        "call": 8,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1941.04
+      },
+      {
+        "call": 9,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1361.66
+      },
+      {
+        "call": 10,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1532.29
+      },
+      {
+        "call": 11,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1313.85
+      },
+      {
+        "call": 12,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1404.49
+      },
+      {
+        "call": 13,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1841.04
+      },
+      {
+        "call": 14,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1796.71
+      },
+      {
+        "call": 15,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1785.69
+      },
+      {
+        "call": 16,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1764.94
+      },
+      {
+        "call": 17,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1446.22
+      },
+      {
+        "call": 18,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1844.47
+      },
+      {
+        "call": 19,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1467.7
+      },
+      {
+        "call": 20,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1326.11
+      },
+      {
+        "call": 21,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 911.18
+      },
+      {
+        "call": 22,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 885.19
+      },
+      {
+        "call": 23,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 810.38
+      },
+      {
+        "call": 24,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 865.44
+      },
+      {
+        "call": 25,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1187.5
+      },
+      {
+        "call": 26,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 1029.11
+      },
+      {
+        "call": 27,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 982.3
+      },
+      {
+        "call": 28,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 844.2
+      },
+      {
+        "call": 29,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 781.0
+      },
+      {
+        "call": 30,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 12,
+          "total_tokens": 1279
+        },
+        "duration_ms": 942.19
+      },
+      {
+        "call": 31,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 47,
+          "total_tokens": 7816
+        },
+        "duration_ms": 2722.96
+      },
+      {
+        "call": 32,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 58,
+          "total_tokens": 7827
+        },
+        "duration_ms": 2849.16
+      },
+      {
+        "call": 33,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 64,
+          "total_tokens": 7833
+        },
+        "duration_ms": 3435.93
+      },
+      {
+        "call": 34,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 51,
+          "total_tokens": 7820
+        },
+        "duration_ms": 2737.05
+      },
+      {
+        "call": 35,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 49,
+          "total_tokens": 7818
+        },
+        "duration_ms": 4590.59
+      },
+      {
+        "call": 36,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 59,
+          "total_tokens": 7828
+        },
+        "duration_ms": 3700.36
+      },
+      {
+        "call": 37,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 50,
+          "total_tokens": 7819
+        },
+        "duration_ms": 5499.32
+      },
+      {
+        "call": 38,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 57,
+          "total_tokens": 7826
+        },
+        "duration_ms": 2784.67
+      },
+      {
+        "call": 39,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 50,
+          "total_tokens": 7819
+        },
+        "duration_ms": 2825.73
+      },
+      {
+        "call": 40,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 54,
+          "total_tokens": 7823
+        },
+        "duration_ms": 2972.9
+      },
+      {
+        "call": 41,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 50,
+          "total_tokens": 7819
+        },
+        "duration_ms": 3044.35
+      },
+      {
+        "call": 42,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 48,
+          "total_tokens": 7817
+        },
+        "duration_ms": 2940.74
+      },
+      {
+        "call": 43,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 56,
+          "total_tokens": 7825
+        },
+        "duration_ms": 2775.94
+      },
+      {
+        "call": 44,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 46,
+          "total_tokens": 7815
+        },
+        "duration_ms": 3096.8
+      },
+      {
+        "call": 45,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 50,
+          "total_tokens": 7819
+        },
+        "duration_ms": 2543.73
+      },
+      {
+        "call": 46,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 51,
+          "total_tokens": 7820
+        },
+        "duration_ms": 4978.04
+      },
+      {
+        "call": 47,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 47,
+          "total_tokens": 7816
+        },
+        "duration_ms": 3114.01
+      },
+      {
+        "call": 48,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 42,
+          "total_tokens": 7811
+        },
+        "duration_ms": 3137.41
+      },
+      {
+        "call": 49,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 59,
+          "total_tokens": 7828
+        },
+        "duration_ms": 2809.71
+      },
+      {
+        "call": 50,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 47,
+          "total_tokens": 7816
+        },
+        "duration_ms": 2450.39
+      },
+      {
+        "call": 51,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 59,
+          "total_tokens": 7828
+        },
+        "duration_ms": 3056.52
+      },
+      {
+        "call": 52,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 59,
+          "total_tokens": 7828
+        },
+        "duration_ms": 4809.27
+      },
+      {
+        "call": 53,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 51,
+          "total_tokens": 7820
+        },
+        "duration_ms": 2717.03
+      },
+      {
+        "call": 54,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 56,
+          "total_tokens": 7825
+        },
+        "duration_ms": 2654.39
+      },
+      {
+        "call": 55,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 55,
+          "total_tokens": 7824
+        },
+        "duration_ms": 2608.08
+      },
+      {
+        "call": 56,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 48,
+          "total_tokens": 7817
+        },
+        "duration_ms": 2734.29
+      },
+      {
+        "call": 57,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 54,
+          "total_tokens": 7823
+        },
+        "duration_ms": 2228.8
+      },
+      {
+        "call": 58,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 57,
+          "total_tokens": 7826
+        },
+        "duration_ms": 2722.51
+      },
+      {
+        "call": 59,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 51,
+          "total_tokens": 7820
+        },
+        "duration_ms": 2423.12
+      },
+      {
+        "call": 60,
+        "route": "chat/completions",
+        "model": "gpt-6.1-sol",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 7769,
+          "completion_tokens": 54,
+          "total_tokens": 7823
+        },
+        "duration_ms": 2404.76
+      },
+      {
+        "call": 61,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1280,
+          "completion_tokens": 12,
+          "total_tokens": 1292
+        },
+        "duration_ms": 1706.21
+      },
+      {
+        "call": 62,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1282,
+          "completion_tokens": 12,
+          "total_tokens": 1294
+        },
+        "duration_ms": 1612.52
+      },
+      {
+        "call": 63,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1291,
+          "completion_tokens": 12,
+          "total_tokens": 1303
+        },
+        "duration_ms": 821.57
+      },
+      {
+        "call": 64,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1290,
+          "completion_tokens": 12,
+          "total_tokens": 1302
+        },
+        "duration_ms": 912.47
+      },
+      {
+        "call": 65,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1280,
+          "completion_tokens": 12,
+          "total_tokens": 1292
+        },
+        "duration_ms": 1293.86
+      },
+      {
+        "call": 66,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1283,
+          "completion_tokens": 12,
+          "total_tokens": 1295
+        },
+        "duration_ms": 1518.09
+      },
+      {
+        "call": 67,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1283,
+          "completion_tokens": 12,
+          "total_tokens": 1295
+        },
+        "duration_ms": 901.62
+      },
+      {
+        "call": 68,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1289,
+          "completion_tokens": 12,
+          "total_tokens": 1301
+        },
+        "duration_ms": 1233.94
+      },
+      {
+        "call": 69,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1287,
+          "completion_tokens": 12,
+          "total_tokens": 1299
+        },
+        "duration_ms": 868.05
+      },
+      {
+        "call": 70,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1281,
+          "completion_tokens": 12,
+          "total_tokens": 1293
+        },
+        "duration_ms": 925.86
+      },
+      {
+        "call": 71,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1287,
+          "completion_tokens": 12,
+          "total_tokens": 1299
+        },
+        "duration_ms": 889.54
+      },
+      {
+        "call": 72,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1281,
+          "completion_tokens": 12,
+          "total_tokens": 1293
+        },
+        "duration_ms": 1222.35
+      },
+      {
+        "call": 73,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1287,
+          "completion_tokens": 12,
+          "total_tokens": 1299
+        },
+        "duration_ms": 1304.86
+      },
+      {
+        "call": 74,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1289,
+          "completion_tokens": 12,
+          "total_tokens": 1301
+        },
+        "duration_ms": 836.76
+      },
+      {
+        "call": 75,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1288,
+          "completion_tokens": 12,
+          "total_tokens": 1300
+        },
+        "duration_ms": 825.87
+      },
+      {
+        "call": 76,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1284,
+          "completion_tokens": 12,
+          "total_tokens": 1296
+        },
+        "duration_ms": 1083.03
+      },
+      {
+        "call": 77,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1284,
+          "completion_tokens": 12,
+          "total_tokens": 1296
+        },
+        "duration_ms": 780.13
+      },
+      {
+        "call": 78,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1287,
+          "completion_tokens": 12,
+          "total_tokens": 1299
+        },
+        "duration_ms": 882.63
+      },
+      {
+        "call": 79,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1279,
+          "completion_tokens": 12,
+          "total_tokens": 1291
+        },
+        "duration_ms": 897.25
+      },
+      {
+        "call": 80,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1281,
+          "completion_tokens": 12,
+          "total_tokens": 1293
+        },
+        "duration_ms": 971.01
+      },
+      {
+        "call": 81,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1292,
+          "completion_tokens": 12,
+          "total_tokens": 1304
+        },
+        "duration_ms": 1385.64
+      },
+      {
+        "call": 82,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1275,
+          "completion_tokens": 12,
+          "total_tokens": 1287
+        },
+        "duration_ms": 1038.36
+      },
+      {
+        "call": 83,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1292,
+          "completion_tokens": 12,
+          "total_tokens": 1304
+        },
+        "duration_ms": 819.54
+      },
+      {
+        "call": 84,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1275,
+          "completion_tokens": 12,
+          "total_tokens": 1287
+        },
+        "duration_ms": 882.93
+      },
+      {
+        "call": 85,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1290,
+          "completion_tokens": 12,
+          "total_tokens": 1302
+        },
+        "duration_ms": 1048.35
+      },
+      {
+        "call": 86,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1287,
+          "completion_tokens": 12,
+          "total_tokens": 1299
+        },
+        "duration_ms": 905.36
+      },
+      {
+        "call": 87,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1282,
+          "completion_tokens": 12,
+          "total_tokens": 1294
+        },
+        "duration_ms": 821.36
+      },
+      {
+        "call": 88,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1284,
+          "completion_tokens": 12,
+          "total_tokens": 1296
+        },
+        "duration_ms": 1120.15
+      },
+      {
+        "call": 89,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1292,
+          "completion_tokens": 12,
+          "total_tokens": 1304
+        },
+        "duration_ms": 870.41
+      },
+      {
+        "call": 90,
+        "route": "chat/completions",
+        "model": "gpt-5.6-luna",
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 1278,
+          "completion_tokens": 12,
+          "total_tokens": 1290
+        },
+        "duration_ms": 850.73
+      }
+    ]
+  },
+  "state": {
+    "database": {
+      "members": 30,
+      "conversations": 30,
+      "messages": 90,
+      "queued_memory_jobs": 30
+    },
+    "original_fake_api_unchanged": true,
+    "k6_exit_code": 0
+  },
+  "send_results": [
+    {
+      "vu": 1,
+      "status": 200,
+      "duration_ms": 7408.816727,
+      "started_ms": 1795359722206,
+      "ended_ms": 1795359729615
+    },
+    {
+      "vu": 2,
+      "status": 200,
+      "duration_ms": 6828.164922,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359729024
+    },
+    {
+      "vu": 3,
+      "status": 200,
+      "duration_ms": 6999.679962,
+      "started_ms": 1795359722199,
+      "ended_ms": 1795359729199
+    },
+    {
+      "vu": 4,
+      "status": 200,
+      "duration_ms": 6581.410847,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359728777
+    },
+    {
+      "vu": 5,
+      "status": 200,
+      "duration_ms": 6981.71637,
+      "started_ms": 1795359722199,
+      "ended_ms": 1795359729181
+    },
+    {
+      "vu": 6,
+      "status": 200,
+      "duration_ms": 6904.77169,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359729100
+    },
+    {
+      "vu": 7,
+      "status": 200,
+      "duration_ms": 9013.968351,
+      "started_ms": 1795359722197,
+      "ended_ms": 1795359731211
+    },
+    {
+      "vu": 8,
+      "status": 200,
+      "duration_ms": 6522.66437,
+      "started_ms": 1795359722199,
+      "ended_ms": 1795359728722
+    },
+    {
+      "vu": 9,
+      "status": 200,
+      "duration_ms": 7636.460492,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359729832
+    },
+    {
+      "vu": 10,
+      "status": 200,
+      "duration_ms": 7512.16231,
+      "started_ms": 1795359722200,
+      "ended_ms": 1795359729712
+    },
+    {
+      "vu": 11,
+      "status": 200,
+      "duration_ms": 6417.104846,
+      "started_ms": 1795359722196,
+      "ended_ms": 1795359728614
+    },
+    {
+      "vu": 12,
+      "status": 200,
+      "duration_ms": 6681.594877,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359728877
+    },
+    {
+      "vu": 13,
+      "status": 200,
+      "duration_ms": 7238.412554,
+      "started_ms": 1795359722199,
+      "ended_ms": 1795359729438
+    },
+    {
+      "vu": 14,
+      "status": 200,
+      "duration_ms": 6774.415162,
+      "started_ms": 1795359722197,
+      "ended_ms": 1795359728971
+    },
+    {
+      "vu": 15,
+      "status": 200,
+      "duration_ms": 9064.380021,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359731260
+    },
+    {
+      "vu": 16,
+      "status": 200,
+      "duration_ms": 7658.871026,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359729854
+    },
+    {
+      "vu": 17,
+      "status": 200,
+      "duration_ms": 7001.351664,
+      "started_ms": 1795359722197,
+      "ended_ms": 1795359729199
+    },
+    {
+      "vu": 18,
+      "status": 200,
+      "duration_ms": 6681.883891,
+      "started_ms": 1795359722198,
+      "ended_ms": 1795359728880
+    },
+    {
+      "vu": 19,
+      "status": 200,
+      "duration_ms": 7132.575886,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359729328
+    },
+    {
+      "vu": 20,
+      "status": 200,
+      "duration_ms": 6970.671743,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359729166
+    },
+    {
+      "vu": 21,
+      "status": 200,
+      "duration_ms": 6685.138268,
+      "started_ms": 1795359722197,
+      "ended_ms": 1795359728883
+    },
+    {
+      "vu": 22,
+      "status": 200,
+      "duration_ms": 6970.338673,
+      "started_ms": 1795359722199,
+      "ended_ms": 1795359729170
+    },
+    {
+      "vu": 23,
+      "status": 200,
+      "duration_ms": 8827.784849,
+      "started_ms": 1795359722199,
+      "ended_ms": 1795359731027
+    },
+    {
+      "vu": 24,
+      "status": 200,
+      "duration_ms": 8045.750794,
+      "started_ms": 1795359722200,
+      "ended_ms": 1795359730246
+    },
+    {
+      "vu": 25,
+      "status": 200,
+      "duration_ms": 7410.533944,
+      "started_ms": 1795359722199,
+      "ended_ms": 1795359729610
+    },
+    {
+      "vu": 26,
+      "status": 200,
+      "duration_ms": 6375.862121,
+      "started_ms": 1795359722197,
+      "ended_ms": 1795359728573
+    },
+    {
+      "vu": 27,
+      "status": 200,
+      "duration_ms": 7012.961216,
+      "started_ms": 1795359722197,
+      "ended_ms": 1795359729210
+    },
+    {
+      "vu": 28,
+      "status": 200,
+      "duration_ms": 6295.20663,
+      "started_ms": 1795359722197,
+      "ended_ms": 1795359728492
+    },
+    {
+      "vu": 29,
+      "status": 200,
+      "duration_ms": 6771.406754,
+      "started_ms": 1795359722200,
+      "ended_ms": 1795359728971
+    },
+    {
+      "vu": 30,
+      "status": 200,
+      "duration_ms": 6603.059542,
+      "started_ms": 1795359722195,
+      "ended_ms": 1795359728798
+    }
+  ],
+  "max_overlapping_send_requests": 30,
+  "reported_total_tokens": 311919
+}

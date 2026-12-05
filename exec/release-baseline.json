@@ -1,0 +1,61 @@
+{
+  "recordedDateKst": "2026-11-18",
+  "sourceSha": "5bfa87cb8162f3106517322fef8f968908f6527c",
+  "apk": {
+    "sourceSha": "5bfa87cb8162f3106517322fef8f968908f6527c",
+    "versionName": "1.0.0",
+    "versionCode": 18,
+    "file": "peachtalk-server-1.0.0-v18.apk",
+    "bytes": 214436660,
+    "sha256": "42EEC17D20FB9287D2AE2DFE276206E47B1EE97A27D60735D141342180A5F497",
+    "signingCertificateSha256": "25f24d0428c0adb6beb547613fbb4659f48053ef34bfd3d300e09d9c38f5291e",
+    "previousSignatureMatches": true,
+    "sourceMatchesRelease": true,
+    "typecheck": "PASS",
+    "frontendTests": {
+      "pass": 252,
+      "fail": 1,
+      "knownFailure": "cinemaEmotion.test.cjs:107 expects neutral while merged MR316 intentionally retains previous emotion"
+    },
+    "eventNoticeAndLinkSourceIncluded": true,
+    "deviceInstallAndInteraction": "NOT_VERIFIED",
+    "buildTimeServerDeployment": {
+      "build": 90,
+      "result": "FAILURE",
+      "reason": "old deployment policy rejected unsupported token; MR315 server changes not verified deployed"
+    }
+  },
+  "server": {
+    "apiImage": "sha256:529f36dfa02046bd1137ba4463f82539274b14689cd39cba77235c685888c878",
+    "batchImage": "sha256:72460a3f50832ddd52cfa1afdd7ce374ca1cb74070a7c7c0309c72e80434c500",
+    "workerCountObserved": 10,
+    "apiHealth": "UP",
+    "jenkinsBuildNumber": "NOT_RECONFIRMED_FOR_THIS_SHA",
+    "sourceSha": "5bfa87cb8162f3106517322fef8f968908f6527c",
+    "checkedDateKst": "2026-11-18",
+    "workerCountObservedDateKst": "2026-11-17",
+    "apiHealthCheckedDateKst": "2026-11-17",
+    "aiImage": "sha256:669e51d7ddf7b6af3d2fe7efae65e9a53b564305d1b4e46ec5dddb4fa2f25851"
+  },
+  "database": {
+    "postgresql": "17.11",
+    "pgvector": "0.8.7",
+    "flywayVersion": "25",
+    "flywayScript": "V25__refine_peachgirls_chat_reactions.sql",
+    "flywayChecksum": -722930754,
+    "alembicVersion": "0005",
+    "submissionDump": "DEFERRED_NOT_CREATED",
+    "checkedDateKst": "2026-11-18",
+    "engineVersionCheckedDateKst": "2026-11-17",
+    "operationalMigrationStatus": "APPLIED",
+    "submissionDatabasePreparation": "DEFERRED"
+  },
+  "verification": {
+    "apkHashRecomputed": true,
+    "serverImageRevisionReadOnlyChecked": true,
+    "databaseVersionReadOnlyChecked": true,
+    "freshInstall": "NOT_RUN",
+    "demoSql": "STATIC_REVIEW_ONLY",
+    "deviceScenario": "NOT_RUN"
+  }
+}

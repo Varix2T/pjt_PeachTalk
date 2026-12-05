@@ -1,0 +1,30 @@
+# 개인용 Claude 설정
+CLAUDE.local.md
+
+# 개인용 Codex 설정 (AGENTS.md에서 명시적으로 읽음)
+/AGENTS.local.md
+
+# 개인 학습 메모
+/notes/
+
+# Claude 데스크톱 앱 산출물 폴더 (개인용)
+/Claude outputs/
+
+# 로컬 비밀 파일 보관 폴더 (서비스 계정 키 등). 폴더째 올리지 않는다
+/private/
+
+# Firebase 서비스 계정 키 (FCM 푸시, S15P31C109-280). 서버 전체 권한이라 절대 올리지 않는다
+# private/ 밖에 실수로 둔 경우를 위해 이름으로도 막는다
+# (앱용 frontend/google-services.json은 APK에 그대로 들어가는 공개 설정이라 커밋한다)
+*firebase-adminsdk*.json
+
+# 로컬 Redis Compose 보조 설정
+/infra/compose.host.local.yaml
+
+# PostgreSQL 덤프와 Redis 백업 파일
+/exec/db/**/*.dump
+/exec/db/**/*.backup
+/exec/db/**/*.sql
+/infra/backup/**/*.rdb
+/infra/backup/**/*.aof
+/infra/backup/**/appendonly.aof.manifest

@@ -1,0 +1,59 @@
+// Dedicated read-only MR preflight. SCM MUST pin the trusted checker commit.
+// Never load this Jenkinsfile or Python checker from a candidate MR branch.
+pipeline {
+    agent { label 'peachtalk-ci' }
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 10, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '30', artifactNumToKeepStr: '15'))
+    }
+    // GitLab MR webhook trigger is installed in the job config with a secret.
+    // No timer, SCM polling or deployment upstream trigger.
+    parameters {
+        string(name: 'MR_IID', defaultValue: '', description: 'Manual recheck only: MR number')
+        string(name: 'MR_SHA', defaultValue: '', description: 'Manual recheck only: exact MR head SHA')
+    }
+    stages {
+        stage('Checkout trusted migration policy') {
+            steps {
+                dir('policy') {
+                    deleteDir()
+                    checkout scm
+                }
+            }
+        }
+        stage('Migration policy regression tests') {
+            steps {
+                sh '''python_base="$(python3.11 -c 'import os,sys; print(os.path.realpath(sys.executable))')"
+"$python_base" -m venv policy/.ci-state/migration-venv
+'''
+                sh 'policy/.ci-state/migration-venv/bin/python -m pip install --disable-pip-version-check -r policy/infra/ci/requirements-migration.txt'
+                sh 'policy/.ci-state/migration-venv/bin/python -m unittest discover -s policy/infra/ci -p test_migration_policy.py'
+                sh 'policy/.ci-state/migration-venv/bin/python -m unittest discover -s policy/infra/ci -p test_migration_data.py'
+                sh 'policy/.ci-state/migration-venv/bin/python -m unittest discover -s policy/infra/ci -p test_mr_migrations.py'
+            }
+        }
+        stage('Check webhook MR revision') {
+            steps {
+                script {
+                    env.MIGRATION_MR_IID = env.gitlabMergeRequestIid ?: params.MR_IID
+                    env.MIGRATION_MR_SHA = env.gitlabMergeRequestLastCommit ?: params.MR_SHA
+                    if (!(env.MIGRATION_MR_IID ==~ /[1-9][0-9]*/) || !(env.MIGRATION_MR_SHA ==~ /[0-9a-f]{40}/)) {
+                        error('MR webhook or explicit manual MR revision required')
+                    }
+                }
+                withCredentials([gitlabApiToken(credentialsId: 'gitlab-peachtalk-status', variable: 'MIGRATION_API_TOKEN')]) {
+                    sh '''set +x
+policy/.ci-state/migration-venv/bin/python policy/infra/ci/check_mr_migrations.py --repo policy --output policy/.ci-state/migration-policy.json
+'''
+                }
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: 'policy/.ci-state/migration-policy.json', allowEmptyArchive: true
+        }
+    }
+}

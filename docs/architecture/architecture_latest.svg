@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1290" width="2000" height="1290" font-family="'Malgun Gothic','Segoe UI',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#888"/>
+    </marker>
+    <style>
+      .line { stroke: #333; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .plan { stroke: #888; stroke-width: 2; fill: none; stroke-dasharray: 7 5; marker-end: url(#arrowGray); }
+      .lbl { font-size: 13px; font-style: italic; fill: #333; }
+      .t { font-size: 22px; font-weight: 700; text-anchor: middle; }
+      .s { font-size: 15px; text-anchor: middle; }
+      .d { font-size: 13px; text-anchor: middle; }
+      .b { font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .n { font-size: 11px; text-anchor: middle; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+    </style>
+  </defs>
+
+  <rect width="2000" height="1290" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#111">피치톡 시스템 아키텍처 v18 (2026-11-16)</text>
+
+  <!-- AWS · EC2 영역 -->
+  <rect x="300" y="140" width="1360" height="1030" rx="12" fill="#fff8ec" stroke="#e8a33d" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="325" y="174" font-size="19" font-weight="700" fill="#c8760a">AWS</text>
+  <rect x="325" y="275" width="1095" height="875" rx="10" fill="#ffffff" stroke="#9db8d6" stroke-width="2"/>
+  <text x="345" y="306" font-size="18" font-weight="700" fill="#1f3d5c">EC2 · Docker Compose</text>
+
+  <!-- 클라이언트 · 배포 -->
+  <g fill="#0b4f6c">
+    <rect x="45" y="350" width="170" height="120" rx="10" fill="#e6f6fb" stroke="#1d9bc0" stroke-width="2"/>
+    <text class="t" x="130" y="392">RN 앱</text>
+    <text class="s" x="130" y="418">팬</text>
+    <text class="n" x="130" y="442">FCM 기기 토큰을</text>
+    <text class="n" x="130" y="457">메인 API에 등록</text>
+  </g>
+  <g fill="#444">
+    <rect x="45" y="590" width="170" height="110" rx="10" fill="#f1eee6" stroke="#8a8a8a" stroke-width="2"/>
+    <text class="t" x="130" y="642" fill="#222">브라우저</text>
+    <text class="s" x="130" y="670">관리자</text>
+  </g>
+  <g fill="#8a1c1c">
+    <rect x="45" y="1000" width="170" height="110" rx="10" fill="#fdecec" stroke="#b02a2a" stroke-width="2"/>
+    <text class="t" x="130" y="1050" fill="#4d0f0f">Jenkins</text>
+    <text class="d" x="130" y="1078">GitLab · 테스트 · 빌드</text>
+  </g>
+
+  <!-- 외부 서비스 -->
+  <g fill="#555">
+    <rect x="590" y="20" width="180" height="85" rx="10" fill="#f1eee6" stroke="#8a8a8a" stroke-width="2"/>
+    <text class="t" x="680" y="58" fill="#222">토스페이먼츠</text>
+    <text class="d" x="680" y="84">빌링키 자동결제</text>
+  </g>
+  <g fill="#3c5f14">
+    <rect x="1000" y="158" width="200" height="92" rx="10" fill="#eef6e2" stroke="#6ea52c" stroke-width="2"/>
+    <text class="t" x="1100" y="192" fill="#22400a">S3 (비공개 버킷)</text>
+    <text class="n" x="1100" y="214">회원·캐릭터·포토카드 이미지</text>
+    <text class="n" x="1100" y="232">음성 WAV (예정)</text>
+  </g>
+  <g fill="#555">
+    <rect x="1750" y="250" width="210" height="90" rx="10" fill="#f1eee6" stroke="#8a8a8a" stroke-width="2"/>
+    <text class="t" x="1855" y="290" fill="#222">TTS API</text>
+    <text class="d" x="1855" y="316">음성 합성 (예정)</text>
+  </g>
+  <g fill="#4a3fb5">
+    <rect x="1750" y="390" width="210" height="100" rx="10" fill="#ecebfb" stroke="#4a3fb5" stroke-width="2"/>
+    <text class="t" x="1855" y="436" fill="#1f1a66">SSAFY GMS</text>
+    <text class="s" x="1855" y="464">LLM 중계</text>
+    <rect x="1750" y="518" width="210" height="84" rx="10" fill="#ecebfb" stroke="#4a3fb5" stroke-width="2" stroke-dasharray="6 4"/>
+    <text class="t" x="1855" y="554" font-size="19" fill="#1f1a66">AI 모델</text>
+    <text class="n" x="1855" y="580">답변 · 안전성 검사 · 임베딩</text>
+  </g>
+  <path d="M1855 492 L1855 516" stroke="#333" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <g fill="#8a4b00">
+    <rect x="1750" y="1010" width="210" height="90" rx="10" fill="#fbeedb" stroke="#c07a16" stroke-width="2"/>
+    <text class="t" x="1855" y="1050" fill="#4d2a00">FCM</text>
+    <text class="d" x="1855" y="1076">앱으로 푸시 알림</text>
+  </g>
+
+  <!-- EC2 안 컨테이너 -->
+  <g fill="#17692f">
+    <rect x="350" y="350" width="160" height="140" rx="10" fill="#e8f6ea" stroke="#1f9a45" stroke-width="2"/>
+    <text class="t" x="430" y="400" fill="#0d3d1b">nginx</text>
+    <text class="s" x="430" y="428">리버스 프록시</text>
+    <text class="n" x="430" y="460">서버 Compose에는</text>
+    <text class="n" x="430" y="475">아직 없음</text>
+  </g>
+  <g fill="#1d5fb0">
+    <rect x="350" y="610" width="160" height="120" rx="10" fill="#e6f0fb" stroke="#3b82d6" stroke-width="2"/>
+    <text class="t" x="430" y="655" fill="#12305c">관리자 웹</text>
+    <text class="d" x="430" y="682">React 정적 파일</text>
+    <text class="n" x="430" y="704">admin-web 빌드 결과</text>
+  </g>
+  <g fill="#3c5f14">
+    <rect x="590" y="340" width="260" height="190" rx="10" fill="#eef6e2" stroke="#7cb342" stroke-width="2"/>
+    <text class="t" x="720" y="374" fill="#22400a">Spring Boot</text>
+    <text class="s" x="720" y="398">메인 API 서버</text>
+    <text class="d" x="720" y="424">회원·인증 · 채팅 · 구독·결제</text>
+    <text class="d" x="720" y="444">이미지·음성 중계 · 포토카드</text>
+    <text class="d" x="720" y="464">관리자 API /api/admin/**</text>
+    <text class="b" x="720" y="508" fill="#111">public 스키마 소유</text>
+  </g>
+  <g fill="#0d6b5c">
+    <rect x="1110" y="340" width="280" height="190" rx="10" fill="#e0f3ee" stroke="#149a84" stroke-width="2"/>
+    <text class="t" x="1250" y="374" fill="#063d34">FastAPI</text>
+    <text class="s" x="1250" y="398">AI 서비스</text>
+    <text class="d" x="1250" y="424">AI 안전성 검사 · 차단 판단</text>
+    <text class="d" x="1250" y="444">답변·선제발화 생성 · 기억 검색</text>
+    <text class="d" x="1250" y="464">일정 조회 · 음성 합성(예정)</text>
+    <text class="b" x="1250" y="508" fill="#111">ai 스키마만 사용 (public 안 읽음)</text>
+  </g>
+  <g fill="#0d6b5c">
+    <rect x="1180" y="640" width="210" height="110" rx="10" fill="#e0f3ee" stroke="#149a84" stroke-width="2"/>
+    <text class="t" x="1285" y="676" font-size="20" fill="#063d34">기억 워커</text>
+    <text class="n" x="1285" y="698">ai-worker · FastAPI와 같은 이미지</text>
+    <text class="d" x="1285" y="724">기억 추출 · 임베딩 · 저장</text>
+  </g>
+  <g fill="#9c2f1c">
+    <rect x="560" y="680" width="160" height="100" rx="10" fill="#fdeeea" stroke="#d2553a" stroke-width="2"/>
+    <text class="t" x="640" y="720" fill="#5c170b">Redis</text>
+    <text class="n" x="640" y="744">Refresh Token</text>
+    <text class="n" x="640" y="761">대화방 잠금 chat:lock</text>
+  </g>
+  <g fill="#3c5f14">
+    <rect x="590" y="960" width="270" height="160" rx="10" fill="#eef6e2" stroke="#7cb342" stroke-width="2"/>
+    <text class="t" x="725" y="998" fill="#22400a">Spring Boot</text>
+    <text class="s" x="725" y="1024">배치 서버 · Spring Batch</text>
+    <text class="d" x="725" y="1052">스캔(매시간) → 계획 → 발송(매분)</text>
+    <text class="d" x="725" y="1072">선제발화 메시지 저장 · 푸시 발송</text>
+    <text class="n" x="725" y="1100">Dockerfile · 서버 Compose는 예정</text>
+  </g>
+
+  <!-- PostgreSQL -->
+  <rect x="750" y="640" width="335" height="210" rx="10" fill="#eef2f9" stroke="#2f4f7f" stroke-width="2"/>
+  <text x="917" y="666" class="mid" font-size="15" font-weight="700" fill="#1f3d5c">PostgreSQL + pgvector</text>
+  <g fill="#3c5f14">
+    <rect x="762" y="678" width="105" height="160" rx="7" fill="#eef6e2" stroke="#7cb342" stroke-width="1.5"/>
+    <text class="b" x="814" y="700" font-size="15" fill="#22400a">public</text>
+    <text class="n" x="814" y="722">회원 · 캐릭터</text>
+    <text class="n" x="814" y="739">대화 · 구독·결제</text>
+    <text class="n" x="814" y="756">선제발화 계획</text>
+    <text class="n" x="814" y="773">푸시 토큰</text>
+    <text class="n" x="814" y="790">포토카드</text>
+    <text class="n" x="814" y="822" font-size="10">쓰기: 메인 API·배치</text>
+  </g>
+  <g fill="#6b4a00">
+    <rect x="877" y="678" width="85" height="160" rx="7" fill="#fbf3dc" stroke="#c9a227" stroke-width="1.5"/>
+    <text class="b" x="919" y="700" font-size="15" fill="#4d3500">batch</text>
+    <text class="n" x="919" y="722">Spring Batch</text>
+    <text class="n" x="919" y="739">실행 기록</text>
+    <text class="n" x="919" y="822" font-size="10">쓰기: 배치</text>
+  </g>
+  <g fill="#0d6b5c">
+    <rect x="972" y="678" width="101" height="160" rx="7" fill="#e0f3ee" stroke="#149a84" stroke-width="1.5"/>
+    <text class="b" x="1022" y="700" font-size="15" fill="#063d34">ai</text>
+    <text class="n" x="1022" y="722">장기기억</text>
+    <text class="n" x="1022" y="739">임베딩(벡터)</text>
+    <text class="n" x="1022" y="756">기억 작업 큐</text>
+    <text class="n" x="1022" y="822" font-size="10">쓰기: FastAPI·워커</text>
+  </g>
+
+  <!-- 클라이언트 → nginx -->
+  <path class="line" d="M215 410 L350 410"/>
+  <text class="lbl mid" x="282" y="400">HTTPS</text>
+  <path class="line" d="M215 630 L362 492"/>
+  <text class="lbl mid" x="262" y="556">HTTPS</text>
+  <path class="line" d="M430 490 L430 610"/>
+  <text class="lbl" x="440" y="556">/admin</text>
+  <path class="line" d="M510 420 L590 420"/>
+  <text class="lbl mid" x="550" y="410">/api</text>
+
+  <!-- 메인 API -->
+  <path class="line" d="M680 340 L680 105"/>
+  <text class="lbl" x="692" y="128">빌링키 발급 · 자동결제</text>
+  <path class="line" d="M800 340 C800 255 880 205 1000 205"/>
+  <text class="lbl end" x="985" y="186">이미지·음성 올리기·조회 (앱 대신 중계)</text>
+  <path class="line" d="M850 392 L1110 392"/>
+  <text class="lbl mid" x="980" y="362">대화 요청 /chat</text>
+  <text class="lbl mid" x="980" y="380">메시지 · 이력 · 페르소나</text>
+  <path class="line" d="M1110 440 L850 440"/>
+  <text class="lbl mid" x="980" y="430">답변 또는 차단 판단</text>
+  <path class="plan" d="M850 490 L1110 490"/>
+  <text class="lbl mid" x="980" y="480">음성 합성 /tts (예정)</text>
+  <path class="line" d="M640 530 L640 680"/>
+  <text class="lbl end" x="630" y="596">Refresh Token</text>
+  <text class="lbl end" x="630" y="614">대화방 잠금</text>
+  <path class="line" d="M765 530 L790 678"/>
+  <text class="lbl" x="792" y="596">저장 · 조회 (public)</text>
+
+  <!-- FastAPI · 기억 워커 -->
+  <path class="line" d="M1125 530 L1058 678"/>
+  <text class="lbl end" x="1088" y="588" font-size="12">기억 검색 ·</text>
+  <text class="lbl end" x="1080" y="604" font-size="12">작업 등록 (ai)</text>
+  <path class="line" d="M1180 700 L1073 730"/>
+  <path class="plan" d="M1200 340 L1132 250"/>
+  <text class="lbl" x="1185" y="300">WAV 저장 (예정)</text>
+  <path class="plan" d="M1390 385 L1750 300"/>
+  <text class="lbl mid" x="1575" y="322">TTS 호출 (예정)</text>
+  <path class="line" d="M1390 440 L1750 440"/>
+  <text class="lbl mid" x="1575" y="430">답변 생성 · 안전성 검사</text>
+  <path class="line" d="M1390 690 L1750 482"/>
+  <text class="lbl" x="1432" y="712">게이트 · 추출 · 임베딩</text>
+
+  <!-- 배치 서버 -->
+  <path class="line" d="M640 960 L640 780"/>
+  <text class="lbl end" x="630" y="880">대화방 잠금</text>
+  <path class="line" d="M770 960 L800 838"/>
+  <text class="lbl end" x="776" y="912" font-size="12">계획 · 메시지</text>
+  <path class="line" d="M850 960 L915 838"/>
+  <text class="lbl" x="898" y="912" font-size="12">실행 기록</text>
+  <path class="line" d="M860 1040 C1080 1040 1160 900 1160 532"/>
+  <text class="lbl" x="1176" y="880">선제발화 생성 /proactive</text>
+  <text class="lbl" x="1176" y="898">일정 조회 /memory/schedules</text>
+  <path class="line" d="M860 1085 L1750 1057"/>
+  <text class="lbl mid" x="1300" y="1058">푸시 발송 (메시지 저장 뒤)</text>
+  <path class="line" d="M1855 1100 L1855 1215 L22 1215 L22 410 L45 410"/>
+  <text class="lbl mid" x="1000" y="1206">푸시 알림 → 앱 (알림을 누르면 메인 API에서 메시지 조회)</text>
+
+  <!-- Jenkins -->
+  <path class="plan" d="M215 1055 L325 1055"/>
+  <text class="lbl mid" x="257" y="1030" font-size="11">테스트 · 빌드</text>
+  <text class="lbl mid" x="257" y="1045" font-size="11">(배포는 수동)</text>
+
+  <!-- 범례 -->
+  <g font-size="13" fill="#333">
+    <text x="300" y="1246">→ 요청 방향 (호출하는 쪽 → 받는 쪽)　점선 화살표: 예정이거나 아직 자동화되지 않은 것　EC2 안 컨테이너 7개: nginx · 메인 API · 배치 서버 · FastAPI · 기억 워커 · PostgreSQL · Redis (관리자 웹은 nginx가 서빙하는 정적 파일)</text>
+    <text x="300" y="1268">규칙: public 스키마는 메인 API·배치만, ai 스키마는 FastAPI·기억 워커만 읽고 쓴다. 필요한 상대 데이터는 요청에 담거나 API로 받는다. 앱은 S3에 직접 접근하지 않고 메인 API를 거친다.</text>
+  </g>
+</svg>

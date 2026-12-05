@@ -1,0 +1,165 @@
+# EC2 운영 서비스 구성 [S15P31C109-168]
+# 단독 사용하며 compose.local.yaml과 병합하지 않는다. 운영 안내: docs/production-compose.md
+# Nginx는 호스트 서비스: HTTPS /api -> 127.0.0.1:18080 -> backend:8080.
+# Jenkins는 별도 Compose와 18082를 유지한다. 이 파일의 관리 대상이 아니다.
+# 비밀값은 서버 전용 파일로 주입한다. 이미지 ID는 검증한 배포 기록에서 지정한다.
+# 기본 설정 경로는 2026-11-03 Jenkins 수동 빌드 #6 배포 기준이다.
+# DB 초기화 마운트는 기존 구성을 보존하며, 기존 볼륨에는 초기화 SQL을 재실행하지 않는다.
+# Alembic은 별도 승인된 마이그레이션 절차로 실행한다. 상시 CREATE 권한을 부여하지 않는다.
+# Batch·관리자 웹은 후속 범위다. 실제 로그인·GMS 대화 성공은 별도 검증이 필요하다.
+
+name: peachtalk-prod
+
+x-logging: &service-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: pgvector/pgvector@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: peachtalk
+      POSTGRES_USER: peachtalk_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets:
+      - db_admin_password
+      - db_bootstrap_sql
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - type: bind
+        source: /srv/peachtalk/deploy/services/10-db-accounts.container.sh
+        target: /docker-entrypoint-initdb.d/10-db-accounts.sh
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - data
+    logging: *service-logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peachtalk_admin -d peachtalk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    mem_limit: 1g
+    image: redis@sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5
+    pull_policy: never
+    restart: unless-stopped
+    command: ["redis-server", "/run/secrets/redis_config"]
+    secrets:
+      - redis_config
+    volumes:
+      - redis_data:/data
+    networks:
+      - data
+    logging: *service-logging
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          REDISCLI_AUTH="$$(sed -n 's/^requirepass //p' /run/secrets/redis_config)"
+          redis-cli ping | grep -qx PONG
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai:
+    image: sha256:6b18d3a56255a872213f9b6b24b7a7459bf1f54557fdb3f0c5496ea4350c41ed
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_TIMEZONE: Asia/Seoul
+    volumes:
+      - type: bind
+        source: ${AI_ENV_FILE:-/srv/peachtalk/secrets/services/ai.release-7.env}
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - data
+      - application
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: *service-logging
+
+  ai-worker:
+    image: sha256:6b18d3a56255a872213f9b6b24b7a7459bf1f54557fdb3f0c5496ea4350c41ed
+    pull_policy: never
+    restart: unless-stopped
+    command: ["python", "-m", "app.memory.jobs"]
+    environment:
+      APP_ENV: prod
+      APP_TIMEZONE: Asia/Seoul
+    volumes:
+      - type: bind
+        source: ${AI_ENV_FILE:-/srv/peachtalk/secrets/services/ai.release-7.env}
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - data
+      - application
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: *service-logging
+
+  backend:
+    ports:
+      - "127.0.0.1:18080:8080"
+    image: sha256:29fb015f9e74655119e902d67c38579f3dec3de6f43d1e3e55a6c46ff7a27ef2
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_CONFIG_IMPORT: file:/run/secrets/backend.properties
+      AI_CLIENT: fastapi
+      AI_BASE_URL: http://ai:8000
+    secrets:
+      - source: backend_settings
+        target: backend.properties
+    networks:
+      - data
+      - application
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai:
+        condition: service_started
+    logging: *service-logging
+
+networks:
+  data:
+    internal: true
+  application:
+
+# 기존 운영 데이터 볼륨이 없으면 중단한다. 새 빈 볼륨을 만들지 않는다.
+volumes:
+  db_data:
+    external: true
+    name: peachtalk-prod_db_data
+  redis_data:
+    external: true
+    name: peachtalk-prod_redis_data
+
+secrets:
+  db_admin_password:
+    file: /srv/peachtalk/secrets/services/db_admin_password
+  db_bootstrap_sql:
+    file: /srv/peachtalk/secrets/services/db-bootstrap.sql
+  redis_config:
+    file: /srv/peachtalk/secrets/services/redis-policy-candidate.conf
+  backend_settings:
+    file: ${BACKEND_SETTINGS_FILE:-/srv/peachtalk/secrets/services/backend.release-6.properties}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "518663894876",
+    "project_id": "peachtalk-3ef62",
+    "storage_bucket": "peachtalk-3ef62.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:518663894876:android:be930e1aa1a6616b8c7399",
+        "android_client_info": {
+          "package_name": "com.peachtalk.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALtZ6ST-I45ewMeELhtF41HBbvry2Ar3I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

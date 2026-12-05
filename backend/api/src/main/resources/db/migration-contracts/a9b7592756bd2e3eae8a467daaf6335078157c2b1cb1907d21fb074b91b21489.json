@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "sql_sha256": "a9b7592756bd2e3eae8a467daaf6335078157c2b1cb1907d21fb074b91b21489",
+  "description": "Synthetic persona UPDATE expectations; SQL hash is binding, not approval by itself.",
+  "scenarios": [
+    {
+      "name": "existing-profile",
+      "fixture_sql": "INSERT INTO character_groups(code,name,context) VALUES ('migration-fixture','Fixture','Synthetic') ON CONFLICT(code) DO NOTHING;\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','ayaa','Fixture','') ON CONFLICT(code) DO NOTHING;\nUPDATE characters SET persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.',persona_version=7,updated_at='2000-01-01T00:00:00Z' WHERE code='ayaa';\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','komi','Fixture','') ON CONFLICT(code) DO NOTHING;\nUPDATE characters SET persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.',persona_version=7,updated_at='2000-01-01T00:00:00Z' WHERE code='komi';\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','niah','Fixture','') ON CONFLICT(code) DO NOTHING;\nUPDATE characters SET persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.',persona_version=7,updated_at='2000-01-01T00:00:00Z' WHERE code='niah';\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','migration-control','Control','Unchanged fixture') ON CONFLICT(code) DO NOTHING;\nINSERT INTO members(email,password_hash,nickname,birthday) VALUES ('migration-control@example.invalid','not-a-login-hash','migcheck','2000-01-01') ON CONFLICT DO NOTHING;\nINSERT INTO conversations(member_id,character_id) SELECT m.id,c.id FROM members m,characters c WHERE m.email='migration-control@example.invalid' AND c.code='migration-control' ON CONFLICT DO NOTHING;\nINSERT INTO messages(conversation_id,role,text,status) SELECT v.id,'USER','Synthetic preserved message','NORMAL' FROM conversations v JOIN members m ON m.id=v.member_id JOIN characters c ON c.id=v.character_id WHERE m.email='migration-control@example.invalid' AND c.code='migration-control';\n",
+      "before": [
+        "SELECT count(*)=1 AND bool_and(persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.' AND persona_version=7) FROM characters WHERE code='ayaa';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.' AND persona_version=7) FROM characters WHERE code='komi';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.' AND persona_version=7) FROM characters WHERE code='niah';",
+        "SELECT count(*)=1 FROM members WHERE email='migration-control@example.invalid';",
+        "SELECT count(*)>=1 FROM messages WHERE text='Synthetic preserved message';"
+      ],
+      "after": [
+        "SELECT count(*)=1 AND bool_and(persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.\n\n[일상 대화의 첫 반응과 이어가기]\n상대의 말에서 마음에 남는 부분을 짚고, 자기 감상이나 마음을 짧고 조심스럽게 건넨다. 사소한 취향도 자기 말로 담백하게 밝힌다. 상대가 속상함을 털어놓으면 자기 마음을 한마디 전하고 상대가 다음 말을 고를 여지를 둔다. 친해진 맥락에서는 상대의 말에 무심한 농담을 가끔 보탠다.' AND persona_version=8 AND updated_at>'2000-01-01T00:00:00Z') FROM characters WHERE code='ayaa';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='코미: 알겠어. 오늘은 장난 안 칠게. 마음이 좀 쓰이네.\n\n[일상 대화의 첫 반응과 이어가기]\n신나거나 놀라거나 마음이 쓰이면 그 반응을 솔직하게 말한다. 가까운 친구처럼 털털하고 경쾌하게 말하며, 궁금한 게 있으면 바로 묻는다. 지금 화제에 어울리면 작은 장난이나 함께 할 일을 가볍게 제안한다. 상대가 진지하거나 말을 꺼내기 어려워하면 장난과 질문을 줄인다. 들어주겠다는 말이나 듣고 싶다는 말을 정해진 위로처럼 덧붙이지 않는다.' AND persona_version=8 AND updated_at>'2000-01-01T00:00:00Z') FROM characters WHERE code='komi';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='코미: 알겠어, 오늘은 장난 안 칠게. 무슨 일 있었어? 말하고 싶으면 들을게.\n\n[일상 대화의 첫 반응과 이어가기]\n상대가 실제로 말한 선택, 바뀐 점, 앞서 알려준 취향을 짚어 관심을 표현한다. 그 내용에 맞는 작은 응원이나 자기 관찰을 편안하게 보탠다. 관련 기억이 없으면 현재 메시지에서 단서를 찾고, 확인되지 않은 취향이나 기분은 단정하지 않는다. 질문 없이 관심을 건네고 마무리할 수도 있다.' AND persona_version=8 AND updated_at>'2000-01-01T00:00:00Z') FROM characters WHERE code='niah';"
+      ],
+      "rules": [
+        {
+          "table": "characters",
+          "key": {
+            "code": "ayaa"
+          },
+          "operation": "update",
+          "columns": [
+            "persona_profile",
+            "persona_version",
+            "updated_at"
+          ]
+        },
+        {
+          "table": "characters",
+          "key": {
+            "code": "komi"
+          },
+          "operation": "update",
+          "columns": [
+            "persona_profile",
+            "persona_version",
+            "updated_at"
+          ]
+        },
+        {
+          "table": "characters",
+          "key": {
+            "code": "niah"
+          },
+          "operation": "update",
+          "columns": [
+            "persona_profile",
+            "persona_version",
+            "updated_at"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty-profile",
+      "fixture_sql": "INSERT INTO character_groups(code,name,context) VALUES ('migration-fixture','Fixture','Synthetic') ON CONFLICT(code) DO NOTHING;\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','ayaa','Fixture','') ON CONFLICT(code) DO NOTHING;\nUPDATE characters SET persona_profile='',persona_version=7,updated_at='2000-01-01T00:00:00Z' WHERE code='ayaa';\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','komi','Fixture','') ON CONFLICT(code) DO NOTHING;\nUPDATE characters SET persona_profile='',persona_version=7,updated_at='2000-01-01T00:00:00Z' WHERE code='komi';\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','niah','Fixture','') ON CONFLICT(code) DO NOTHING;\nUPDATE characters SET persona_profile='',persona_version=7,updated_at='2000-01-01T00:00:00Z' WHERE code='niah';\nINSERT INTO characters(group_id,name_en,short_bio,bio,initial_message,theme_color,avatar_bg_color,code,name,persona_profile) VALUES ((SELECT id FROM character_groups WHERE code='migration-fixture'),'Fixture','Fixture','Fixture','Hello','#123456','#123456','migration-control','Control','Unchanged fixture') ON CONFLICT(code) DO NOTHING;\nINSERT INTO members(email,password_hash,nickname,birthday) VALUES ('migration-control@example.invalid','not-a-login-hash','migcheck','2000-01-01') ON CONFLICT DO NOTHING;\nINSERT INTO conversations(member_id,character_id) SELECT m.id,c.id FROM members m,characters c WHERE m.email='migration-control@example.invalid' AND c.code='migration-control' ON CONFLICT DO NOTHING;\nINSERT INTO messages(conversation_id,role,text,status) SELECT v.id,'USER','Synthetic preserved message','NORMAL' FROM conversations v JOIN members m ON m.id=v.member_id JOIN characters c ON c.id=v.character_id WHERE m.email='migration-control@example.invalid' AND c.code='migration-control';\n",
+      "before": [
+        "SELECT count(*)=1 AND bool_and(persona_profile='' AND persona_version=7) FROM characters WHERE code='ayaa';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='' AND persona_version=7) FROM characters WHERE code='komi';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='' AND persona_version=7) FROM characters WHERE code='niah';",
+        "SELECT count(*)=1 FROM members WHERE email='migration-control@example.invalid';",
+        "SELECT count(*)>=1 FROM messages WHERE text='Synthetic preserved message';"
+      ],
+      "after": [
+        "SELECT count(*)=1 AND bool_and(persona_profile='\n\n[일상 대화의 첫 반응과 이어가기]\n상대의 말에서 마음에 남는 부분을 짚고, 자기 감상이나 마음을 짧고 조심스럽게 건넨다. 사소한 취향도 자기 말로 담백하게 밝힌다. 상대가 속상함을 털어놓으면 자기 마음을 한마디 전하고 상대가 다음 말을 고를 여지를 둔다. 친해진 맥락에서는 상대의 말에 무심한 농담을 가끔 보탠다.' AND persona_version=8 AND updated_at>'2000-01-01T00:00:00Z') FROM characters WHERE code='ayaa';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='\n\n[일상 대화의 첫 반응과 이어가기]\n신나거나 놀라거나 마음이 쓰이면 그 반응을 솔직하게 말한다. 가까운 친구처럼 털털하고 경쾌하게 말하며, 궁금한 게 있으면 바로 묻는다. 지금 화제에 어울리면 작은 장난이나 함께 할 일을 가볍게 제안한다. 상대가 진지하거나 말을 꺼내기 어려워하면 장난과 질문을 줄인다. 들어주겠다는 말이나 듣고 싶다는 말을 정해진 위로처럼 덧붙이지 않는다.' AND persona_version=8 AND updated_at>'2000-01-01T00:00:00Z') FROM characters WHERE code='komi';",
+        "SELECT count(*)=1 AND bool_and(persona_profile='\n\n[일상 대화의 첫 반응과 이어가기]\n상대가 실제로 말한 선택, 바뀐 점, 앞서 알려준 취향을 짚어 관심을 표현한다. 그 내용에 맞는 작은 응원이나 자기 관찰을 편안하게 보탠다. 관련 기억이 없으면 현재 메시지에서 단서를 찾고, 확인되지 않은 취향이나 기분은 단정하지 않는다. 질문 없이 관심을 건네고 마무리할 수도 있다.' AND persona_version=8 AND updated_at>'2000-01-01T00:00:00Z') FROM characters WHERE code='niah';"
+      ],
+      "rules": [
+        {
+          "table": "characters",
+          "key": {
+            "code": "ayaa"
+          },
+          "operation": "update",
+          "columns": [
+            "persona_profile",
+            "persona_version",
+            "updated_at"
+          ]
+        },
+        {
+          "table": "characters",
+          "key": {
+            "code": "komi"
+          },
+          "operation": "update",
+          "columns": [
+            "persona_profile",
+            "persona_version",
+            "updated_at"
+          ]
+        },
+        {
+          "table": "characters",
+          "key": {
+            "code": "niah"
+          },
+          "operation": "update",
+          "columns": [
+            "persona_profile",
+            "persona_version",
+            "updated_at"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Deployment approval hashes must match Windows and Linux checkouts byte-for-byte.
+Jenkinsfile* text eol=lf
+infra/ci/*.py text eol=lf
+infra/ci/*.sh text eol=lf
+infra/ci/*.groovy text eol=lf

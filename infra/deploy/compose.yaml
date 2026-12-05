@@ -1,0 +1,66 @@
+name: peachtalk-prod
+
+x-logging: &service-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: pgvector/pgvector@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: peachtalk
+      POSTGRES_USER: peachtalk_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets:
+      - db_admin_password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - data
+    logging: *service-logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peachtalk_admin -d peachtalk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: redis@sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5
+    pull_policy: never
+    restart: unless-stopped
+    command: ["redis-server", "/run/secrets/redis_config"]
+    secrets:
+      - redis_config
+    volumes:
+      - redis_data:/data
+    networks:
+      - data
+    logging: *service-logging
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          REDISCLI_AUTH="$$(sed -n 's/^requirepass //p' /run/secrets/redis_config)"
+          redis-cli ping | grep -qx PONG
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  data:
+    internal: true
+
+volumes:
+  db_data:
+  redis_data:
+
+secrets:
+  db_admin_password:
+    file: /srv/peachtalk/secrets/services/db_admin_password
+  redis_config:
+    file: /srv/peachtalk/secrets/services/redis.conf

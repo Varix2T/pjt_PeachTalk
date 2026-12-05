@@ -1,0 +1,22 @@
+// Version-independent signing helper. Secrets come from the current process only.
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('com.android.application') {
+        project.extensions.getByName('androidComponents').finalizeDsl { android ->
+            def keyFile = System.getenv('PEACHTALK_KEYSTORE')
+            def password = System.getenv('PEACHTALK_SIGNING_PASSWORD')
+            // Unset: reuse store password. An explicitly empty value is invalid.
+            def keyPassword = System.getenv('PEACHTALK_KEY_PASSWORD')
+            if (keyPassword == null) keyPassword = password
+            def alias = System.getenv('PEACHTALK_KEY_ALIAS')
+            if (!keyFile || !password || !keyPassword || !alias) {
+                throw new GradleException('Release signing environment is incomplete')
+            }
+            def config = android.signingConfigs.maybeCreate('peachtalkRelease')
+            config.storeFile = new File(keyFile)
+            config.storePassword = password
+            config.keyAlias = alias
+            config.keyPassword = keyPassword
+            android.buildTypes.getByName('release').signingConfig = config
+        }
+    }
+}

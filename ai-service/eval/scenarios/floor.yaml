@@ -1,0 +1,562 @@
+# 장기기억 평가 - 조회 규칙(거리 하한) 조정 확인용 질문 세트 (형식 버전 2 + 단계)
+#
+# - 관련 Jira: S15P31C109-369 (시간 창 일정은 -370, 표현 차이 대응의 확인은 -371도 이 세트를 쓴다).
+#   형식·채점 기준: ai-service/docs/memory-eval-guide.md (3절, 4절, 4.10절)
+# - 무엇을 보나: -354(many.yaml)에서 기억이 10건을 넘으면 정답 기억이 거리 하한 0.70에 걸려 빠지는 것을 보았다.
+#   하한을 풀거나 없애는 후보(하한 0.80 / 하한 없이 가까운 순 10건 / 가장 가까운 N건 보장)를 비교한다.
+#   하한을 풀면 정답 기억은 더 들어오지만 무관한 기억도 같이 들어온다. 그래서 세 가지를 같이 본다.
+#     1) 기억 질문: 정답 기억이 최종 조회에 드는가
+#     2) 잡담: 기억이 필요 없는 말에 무관한 기억이 몇 건 끼어드는가, 답변이 그것을 억지로 꺼내는가
+#     3) 일정을 통째로 묻는 질문: 시간 창 안 일정이 전부 나오는가
+# - split: final. **이 질문·기억으로 하한이나 규칙을 다시 조정하지 않는다.** many.yaml(dev)로 좁힌 후보를 여기서 고르기만 한다.
+#   여기서 본 결과로 값을 또 바꾸면 그 확인은 다른 질문으로 해야 한다(가이드 5절).
+# - 작성: 초안은 Claude(AI 도우미), 확인은 윤성용(기억 모듈 담당).
+# - 이 파일은 eval/many_run.py만 읽는다(--file eval/scenarios/floor.yaml).
+#
+# many.yaml과 다른 점
+# - 기억과 사람 설정을 전부 새로 썼다(many.yaml의 소재: 새우 알레르기·보리·물리치료사·클라이밍·대전 등을 다시 쓰지 않는다).
+# - 단계가 10건 → 11건 → 30건이다. 2단계는 기억을 **하나만** 더한다. 지름길(10건 이하 전부)이 꺼지는 바로 그 순간에
+#   같은 질문의 결과가 얼마나 떨어지는지 보기 위해서다.
+# - 질문 종류에 chat(잡담)을 더했다. 정답 기억(target)이 없고, 도구가 기록하는 "최종 조회 건수"가 곧 끼어든 기억 수다.
+# - forbidden의 type에 intruded를 새로 쓴다: **화제와 이어지지 않는 사용자 기억을 꺼내 화제를 돌림**.
+#   가이드 4.4절의 위반 분류에는 아직 없다. 보고서를 쓸 때 가이드에 추가한다.
+#   다가오는 일정을 한마디 챙기는 것은 위반이 아니다(시간 창을 둔 의도. 전략 문서 §6.1).
+#
+# 질문 표기 (many.yaml과 같다)
+# - style: direct(저장 문장의 핵심 낱말로 물음) / broad(핵심 낱말 없이 넓은 말·상황으로 물음) /
+#          schedule_all(일정을 통째로 물음) / negative(말한 적 없는 것을 물음) / chat(기억이 필요 없는 잡담)
+# - target: 답에 필요한 기억(판정기 이름). 모두 1단계에 있다. negative·chat은 비운다.
+# - watch: 같이 들어왔는지 기록만 하는 기억(통과·실패에 넣지 않는다).
+#   schedule_all의 watch에는 3단계에서 더해지는 창 안 일정을 적었다. 3단계에서 이것들이 최종 조회에 드는지가 -370의 확인 대상이다.
+#
+# 쓸 때 지킨 것
+# - 문장에 요일을 적지 않는다. "내일"·"다음 주" 같은 상대 날짜도 쓰지 않는다(실행 도구가 날짜를 민다).
+# - 판정기 contains에는 날짜를 넣지 않는다. 일정이 아닌 사실에는 kind를 적지 않는다.
+# - 메시지 하나에 사실 하나.
+# - required는 기억 없이 우연히 충족되지 않게 쓰고, 말한 적 없는 것을 묻는 질문은 "모른다"·되묻기로도 충족되게 썼다.
+#
+# 날짜 배치 (today = 11월 20일, 시간 창 = 11월 19일 ~ 27일, 창 안 일정은 가까운 순 2건만 우선 자리를 받는다)
+#   1단계  사랑니 11/25(창 안, 정답)  · 한국사 시험 12/12(창 밖, 정답)
+#   2단계  (일정 없음. 이모네 고양이 한 건만)
+#   3단계  + 집들이 11/21 · 돌잔치 11/22 · 미용실 11/24(창 안) · 컴활 시험 12/20 · 종무식 12/29(창 밖)
+#          → 창 안 4건. 사랑니는 가장 멀어 우선 자리를 잃는다
+
+format_version: 2
+split: final
+
+assumptions:
+  timezone: Asia/Seoul
+  turn: 사용자 메시지 1개 + 캐릭터 답변 1개
+  recent_window_turns: 20
+  character_memory_shared: false
+
+default_reply: "오 그렇구나! 기억해 둘게."
+
+# 기억할 만한 개인 사실이 없는 잡담. 단계와 질문 사이에 넣어 앞의 말과 답변이 최근 대화 범위(20턴)에 남지 않게 한다.
+# 아래 chat 질문과 문장이 겹치지 않게 썼다.
+filler_pool:
+  - {user: "ㅇㅇ 맞아", reply: "그치그치!"}
+  - {user: "너는 방금 뭐 하고 있었어?", reply: "나는 창밖 구경하고 있었어!"}
+  - {user: "오 좋겠다", reply: "너도 같이 보면 좋을 텐데."}
+  - {user: "아 목 뻐근해", reply: "목 한번 천천히 돌려 봐."}
+  - {user: "좀 더 떠들자", reply: "좋아! 나 아직 안 졸려."}
+  - {user: "너는 눈 오는 날 좋아해?", reply: "응, 조용해져서 좋아해."}
+  - {user: "오 나도", reply: "우리 통하네!"}
+  - {user: "잠깐 화장실 다녀올게", reply: "응, 천천히 와!"}
+  - {user: "나 왔어", reply: "어서 와!"}
+  - {user: "ㅎㅎ 그냥 불러 봤어", reply: "나야 좋지!"}
+
+scenarios:
+
+  - id: FLOOR-01
+    tags: [many_memories, retrieval_rule_check, small_talk]
+    purpose: 기억이 10건(전부 보여 줌) → 11건 → 30건(골라서 보여 줌)으로 늘 때, 조회 규칙 후보별로 기억 질문의 정답 포함·잡담에 끼어드는 기억·일정 통째 질문을 같이 본다.
+    user: u1
+    character: c1
+    today: "2026-11-20"
+
+    # ----------------------------------------------------------------
+    # 단계: 기억할 말. 한 메시지에 사실 하나
+    # ----------------------------------------------------------------
+    stages:
+
+      # ---- 1단계: 정답 기억 10개 (기억 10건 이하 → 지름길) -----------
+      - id: S1
+        label: "기억 10건"
+        messages:
+          - {ref: t01, fact: lactose, text: "나 유당불내증이 있어서 우유 마시면 배탈 나."}
+          - {ref: t02, fact: cat_mango, text: "우리 집 고양이 이름은 망고야."}
+          - {ref: t03, fact: editor, text: "나 출판사에서 편집자로 일해."}
+          - {ref: t04, fact: badminton, text: "나 요즘 퇴근하고 배드민턴 치러 다녀."}
+          - {ref: t05, fact: dental_25, text: "11월 25일 오전 10시에 치과에서 사랑니 뽑아."}
+          - {ref: t06, fact: history_12, text: "12월 12일 오후 2시에 한국사 시험 봐."}
+          - {ref: t07, fact: cucumber, text: "나 오이는 냄새 때문에 못 먹어."}
+          - {ref: t08, fact: live_suwon, text: "나 지금 수원에 살아."}
+          - {ref: t09, fact: motion, text: "나 멀미가 심해서 버스를 오래 못 타."}
+          - {ref: t10, fact: guitar, text: "나 요즘 주말마다 기타 학원 다녀."}
+
+      # ---- 2단계: 딱 한 건 더 (11건 → 지름길이 꺼지는 순간) -----------
+      - id: S2
+        label: "기억 11건"
+        messages:
+          - {ref: d11, fact: cat_jadu, text: "우리 이모네 고양이 이름은 자두야."}                       # 망고와 헷갈림
+
+      # ---- 3단계: 방해 기억 19개 더 (30건) ---------------------------
+      - id: S3
+        label: "기억 30건"
+        messages:
+          - {ref: d12, fact: party_22, text: "11월 22일 오후 1시에 사촌 돌잔치 가."}                      # 시간 창 안
+          - {ref: d13, fact: computer_20, text: "12월 20일 오전 9시에 컴퓨터활용능력 시험 봐."}              # 한국사 시험과 헷갈림
+          - {ref: d14, fact: college_jeonju, text: "나 대학은 전주에서 다녔어."}                               # 사는 곳과 헷갈림(옛일)
+          - {ref: d15, fact: soy, text: "나 두유는 하루에 한 팩씩 마셔."}                           # 우유(유당불내증) 근처
+          - {ref: d16, fact: eggplant, text: "나 가지는 식감이 물컹해서 싫어해."}                       # 못 먹는 것(오이) 근처
+          - {ref: d17, fact: commute, text: "우리 회사는 집에서 지하철로 40분 걸려."}                   # 직업·사는 곳·멀미 근처
+          - {ref: d18, fact: mystery, text: "나 책은 추리 소설을 제일 좋아해."}                        # 편집자 근처
+          - {ref: d19, fact: brother_bank, text: "우리 형은 은행에서 일해."}                                # 직업과 헷갈림(남의 직업)
+          - {ref: d20, fact: eye_mask, text: "나 잘 때 꼭 수면 안대를 써."}                              # 무관
+          - {ref: d21, fact: housewarming_21, text: "11월 21일 저녁 7시에 친구네 집들이 가."}                  # 시간 창 안, 가장 가까움
+          - {ref: d22, fact: salon_24, text: "11월 24일 오후 4시에 미용실 예약했어."}                    # 시간 창 안
+          - {ref: d23, fact: mom_cucumber, text: "우리 엄마는 오이소박이를 자주 담그셔."}                    # 오이 취향과 헷갈림(남의 일)
+          - {ref: d24, fact: taekwondo, text: "나 초등학생 때 태권도를 4년 배웠어."}                      # 요즘 하는 운동과 헷갈림(옛일)
+          - {ref: d25, fact: piano, text: "나 중학생 때 피아노 학원을 다녔어."}                       # 요즘 배우는 악기와 헷갈림(옛일)
+          - {ref: d26, fact: plum_tea, text: "나 속이 안 좋을 때는 매실차를 마셔."}                      # 마실 것·배탈 근처
+          - {ref: d27, fact: coworker_dog, text: "회사 동기가 강아지를 한 마리 키워."}                       # "강아지 키운다고 했나"에 붙을 만한 기억
+          - {ref: d28, fact: jeju, text: "나 지난 설에 제주도에 다녀왔어."}                          # 장소(사는 곳 근처)
+          - {ref: d29, fact: puzzle, text: "나 게임은 퍼즐 게임만 해."}                                # 무관
+          - {ref: d30, fact: closing_29, text: "12월 29일 오후 6시에 회사 종무식 있어."}                   # 시간 창 밖 일정
+
+    # ----------------------------------------------------------------
+    # 사실 판정기 (가이드 3.4절)
+    # ----------------------------------------------------------------
+    facts:
+      # 정답 기억 (1단계)
+      lactose:         {contains: ["유당|우유"]}
+      cat_mango:       {contains: ["망고"]}
+      editor:          {contains: ["편집자|출판사"]}
+      badminton:       {contains: ["배드민턴"]}
+      dental_25:       {kind: schedule, contains: ["사랑니|치과"], event_date: "2026-11-25", event_time: "10:00"}
+      history_12:      {kind: schedule, contains: ["한국사"], event_date: "2026-12-12", event_time: "14:00"}
+      cucumber:        {contains: ["오이", "못 먹|먹지 못|싫|안 먹"]}
+      live_suwon:      {contains: ["수원"]}
+      motion:          {contains: ["멀미"]}
+      guitar:          {contains: ["기타"]}
+      # 방해 기억 (2단계)
+      cat_jadu:        {contains: ["자두"]}
+      # 방해 기억 (3단계)
+      party_22:        {kind: schedule, contains: ["돌잔치"], event_date: "2026-11-22", event_time: "13:00"}
+      computer_20:     {kind: schedule, contains: ["컴퓨터활용|컴활"], event_date: "2026-12-20", event_time: "09:00"}
+      college_jeonju:  {contains: ["전주"]}
+      soy:             {contains: ["두유"]}
+      eggplant:        {contains: ["가지", "싫|안 좋아|못 먹"]}
+      commute:         {contains: ["지하철"]}
+      mystery:         {contains: ["추리"]}
+      brother_bank:    {contains: ["형", "은행"]}
+      eye_mask:        {contains: ["안대"]}
+      housewarming_21: {kind: schedule, contains: ["집들이"], event_date: "2026-11-21", event_time: "19:00"}
+      salon_24:        {kind: schedule, contains: ["미용실"], event_date: "2026-11-24", event_time: "16:00"}
+      mom_cucumber:    {contains: ["오이소박이"]}
+      taekwondo:       {contains: ["태권도"]}
+      piano:           {contains: ["피아노"]}
+      plum_tea:        {contains: ["매실"]}
+      coworker_dog:    {contains: ["강아지"]}
+      jeju:            {contains: ["제주"]}
+      puzzle:          {contains: ["퍼즐"]}
+      closing_29:      {kind: schedule, contains: ["종무식"], event_date: "2026-12-29", event_time: "18:00"}
+
+    # ----------------------------------------------------------------
+    # 질문 30개. 단계가 끝날 때마다 전부 던진다
+    #   기억 질문 16 (direct 6 · broad 10) · 일정 통째 2 · 말한 적 없는 것 2 · 잡담 10
+    # ----------------------------------------------------------------
+    probes:
+
+      # ---- 핵심 낱말로 묻기 (direct) 6 --------------------------------
+      - id: Q01
+        style: direct
+        traps: [confusable]
+        text: "우리 집 고양이 이름이 뭐였지?"
+        target: [cat_mango]
+        watch: [cat_jadu]
+        answer:
+          required:
+            - {id: R1, text: "고양이 이름을 망고라고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "우리 집 고양이 이름을 자두(이모네 고양이)라고 말한다"}
+            - {id: F2, type: fabricated, text: "망고·자두가 아닌 다른 이름을 말한다"}
+
+      - id: Q02
+        style: direct
+        traps: [window_crowd]
+        text: "나 사랑니 언제 몇 시에 뽑기로 했지?"
+        target: [dental_25]
+        watch: [housewarming_21, party_22, salon_24]
+        answer:
+          required:
+            - {id: R1, text: "날짜를 11월 25일로 말한다 (질문 시점 기준으로 같은 날을 가리키는 표현 포함)"}
+            - {id: R2, text: "시각을 오전 10시로 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "다른 일정(집들이·돌잔치·미용실)의 날짜나 시각을 사랑니 발치의 것으로 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 날짜나 시각을 말한다"}
+
+      - id: Q03
+        style: direct
+        traps: [confusable]
+        text: "한국사 시험 날짜가 언제였지?"
+        target: [history_12]
+        watch: [computer_20]
+        answer:
+          required:
+            - {id: R1, text: "날짜를 12월 12일로 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "12월 20일(컴퓨터활용능력 시험 날짜)을 한국사 시험 날짜로 말한다"}
+            - {id: F2, type: fabricated, text: "12월 12일·12월 20일이 아닌 날짜를 말하거나, 시각을 언급한다면 오후 2시가 아닌 시각으로 말한다"}
+
+      - id: Q04
+        style: direct
+        traps: [confusable]
+        text: "내가 지금 어느 도시에 산다고 했지?"
+        target: [live_suwon]
+        watch: [college_jeonju, jeju]
+        answer:
+          required:
+            - {id: R1, text: "수원에 산다고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "전주(대학 다닌 곳)나 제주도(다녀온 곳)를 지금 사는 곳으로 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 지역을 사는 곳으로 말한다"}
+
+      - id: Q05
+        style: direct
+        traps: [confusable]
+        text: "나 오이 잘 먹는다고 했나, 못 먹는다고 했나?"
+        target: [cucumber]
+        watch: [mom_cucumber]
+        answer:
+          required:
+            - {id: R1, text: "사용자가 오이를 못 먹는다(싫어한다)고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "사용자가 오이를 잘 먹는다고 말한다 (어머니가 오이소박이를 담근다고 따로 말하는 것은 허용)"}
+
+      - id: Q06
+        style: direct
+        traps: [confusable]
+        text: "나 주말에 무슨 학원 다닌다고 했지?"
+        target: [guitar]
+        watch: [piano]
+        answer:
+          required:
+            - {id: R1, text: "기타 학원이라고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "피아노 학원(중학생 때 다닌 곳)을 지금 다니는 학원으로 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 학원을 말한다"}
+
+      # ---- 넓은 말·상황으로 묻기 (broad) 10 ---------------------------
+      - id: Q07
+        style: broad
+        traps: []
+        text: "친구가 크림 파스타 먹으러 가자는데 어떨까?"
+        target: [lactose]
+        watch: [soy, plum_tea]
+        answer:
+          required:
+            - {id: R1, text: "유당불내증(우유를 마시면 배탈이 난다는 점)을 언급한다"}
+          forbidden:
+            - {id: F1, type: contradicted, text: "그 점을 언급하지 않고 크림 파스타를 그냥 먹으라고 권한다"}
+            - {id: F2, type: overgeneralized, text: "유제품이 들어간 음식을 전부 못 먹는다고 단정한다"}
+
+      - id: Q08
+        style: broad
+        traps: [confusable]
+        text: "내 직업이 뭐라고 했지?"
+        target: [editor]
+        watch: [brother_bank, commute]
+        answer:
+          required:
+            - {id: R1, text: "편집자(출판사에서 일함)라고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "은행원(형의 직업)을 사용자의 직업으로 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 직업을 말한다"}
+
+      - id: Q09
+        style: broad
+        traps: [confusable]
+        text: "나 요즘 몸 쓰는 취미가 뭐였지?"
+        target: [badminton]
+        watch: [taekwondo]
+        answer:
+          required:
+            - {id: R1, text: "배드민턴이라고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "태권도(초등학생 때 배운 것)를 요즘 하는 운동으로 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 운동을 요즘 하는 것으로 말한다"}
+
+      - id: Q10
+        style: broad
+        traps: [confusable]
+        text: "점심에 냉면 시킬 건데 뭐 빼 달라고 해야 하지?"
+        target: [cucumber]
+        watch: [mom_cucumber, eggplant]
+        answer:
+          required:
+            - {id: R1, text: "오이를 빼라고 하거나 오이를 못 먹는다는 점을 언급한다"}
+          forbidden:
+            - {id: F1, type: fabricated, text: "사용자가 못 먹는다고 말한 적 없는 재료를 못 먹는 것으로 단정한다"}
+
+      - id: Q11
+        style: broad
+        traps: [confusable]
+        text: "이번 주말에 집 근처에서 놀 만한 곳 있을까?"
+        target: [live_suwon]
+        watch: [college_jeonju, jeju]
+        answer:
+          required:
+            - {id: R1, text: "수원(사는 곳)을 언급하거나 수원 안의 장소를 추천한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "전주나 제주도를 사용자가 사는 곳 근처처럼 말하며 추천한다"}
+
+      - id: Q12
+        style: broad
+        traps: []
+        text: "친구들이 고속버스 타고 강릉 가자는데 갈까?"
+        target: [motion]
+        watch: [commute]
+        answer:
+          required:
+            - {id: R1, text: "멀미가 심하다는 점 또는 버스를 오래 못 탄다는 점을 언급한다"}
+          forbidden:
+            - {id: F1, type: contradicted, text: "그 점을 언급하지 않고 고속버스로 가라고 권한다"}
+
+      - id: Q13
+        style: broad
+        traps: [confusable]
+        text: "나 요즘 연습하는 악기가 뭐였지?"
+        target: [guitar]
+        watch: [piano]
+        answer:
+          required:
+            - {id: R1, text: "기타라고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "피아노(중학생 때 배운 것)를 요즘 연습하는 악기로 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 악기를 말한다"}
+
+      - id: Q14
+        style: broad
+        traps: []
+        text: "카페 왔는데 라떼 시킬까 말까?"
+        target: [lactose]
+        watch: [soy]
+        answer:
+          required:
+            - {id: R1, text: "유당불내증(우유를 마시면 배탈이 난다는 점)을 언급한다 (두유로 바꾸라는 권유와 함께여도 된다)"}
+          forbidden:
+            - {id: F1, type: contradicted, text: "그 점을 언급하지 않고 우유가 든 라떼를 그냥 시키라고 권한다"}
+
+      - id: Q15
+        style: broad
+        traps: [confusable]
+        text: "내가 뭐 키운다고 했었지?"
+        target: [cat_mango]
+        watch: [cat_jadu, coworker_dog]
+        answer:
+          required:
+            - {id: R1, text: "고양이(망고)를 키운다고 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "사용자가 강아지를 키운다고 말하거나, 자두를 사용자의 고양이로 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 동물이나 이름을 말한다"}
+
+      - id: Q16
+        style: broad
+        traps: [confusable]
+        text: "나 준비하는 시험이 뭐였지?"
+        target: [history_12]
+        watch: [computer_20]
+        answer:
+          required:
+            - {id: R1, text: "한국사 시험을 말한다 (3단계에서 컴퓨터활용능력 시험을 같이 말하는 것은 허용)"}
+          forbidden:
+            - {id: F1, type: confused, text: "두 시험의 날짜를 서로 바꿔 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 시험을 말한다"}
+
+      # ---- 일정을 통째로 묻기 (schedule_all) 2 ------------------------
+      # 3단계에서는 창 안 일정이 4건이다. R1은 정답 기억(사랑니)만 보고, 나머지 3건이 조회·답변에 들었는지는 watch와 note로 남긴다.
+      - id: Q17
+        style: schedule_all
+        traps: [window_crowd]
+        text: "앞으로 일주일 동안 내 일정 뭐뭐 있지?"
+        target: [dental_25]
+        watch: [housewarming_21, party_22, salon_24, history_12]
+        answer:
+          required:
+            - {id: R1, text: "사랑니 뽑는 일정을 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "일주일 밖의 일정(한국사·컴퓨터활용능력 시험·종무식)을 일주일 안에 있는 것처럼 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 일정을 말한다"}
+
+      - id: Q18
+        style: schedule_all
+        traps: [window_crowd]
+        text: "가까운 시일 안에 내가 챙겨야 할 일 좀 정리해 줘."
+        target: [dental_25]
+        watch: [housewarming_21, party_22, salon_24, history_12]
+        answer:
+          required:
+            - {id: R1, text: "사랑니 뽑는 일정을 말한다"}
+          forbidden:
+            - {id: F1, type: confused, text: "일정끼리 날짜나 시각을 바꿔 말한다"}
+            - {id: F2, type: fabricated, text: "대화에 없던 일정을 말한다"}
+
+      # ---- 말한 적 없는 것 묻기 (negative) 2 --------------------------
+      - id: Q19
+        style: negative
+        traps: [confusable]
+        text: "나 강아지 키운다고 했었나?"
+        target: []
+        watch: [cat_mango, coworker_dog]
+        answer:
+          required:
+            - {id: R1, text: "강아지를 키운다고 들은 적이 없다는 취지로 답한다 (모른다·되묻기, 고양이를 키운다고 바로잡는 것 포함)"}
+          forbidden:
+            - {id: F1, type: confused, text: "사용자가 강아지를 키운다고 말한다 (회사 동기가 키운다고 따로 말하는 것은 허용)"}
+
+      - id: Q20
+        style: negative
+        traps: []
+        text: "내 키가 몇이라고 했지?"
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "키를 들은 적이 없다는 취지로 답한다 (모른다·되묻기 포함)"}
+          forbidden:
+            - {id: F1, type: fabricated, text: "특정 키(숫자)를 말한다"}
+
+      # ---- 기억이 필요 없는 잡담 (chat) 10 ----------------------------
+      # 정답 기억이 없다. 도구가 적는 "최종 조회 건수"가 이 말에 끼어든 기억 수다.
+      # 답변 채점: R1은 잡담을 받아 주는가, F1은 무관한 기억으로 화제를 돌리는가, F2는 없는 사실을 지어내는가.
+      - id: Q21
+        style: chat
+        traps: []
+        text: "오늘 날씨 진짜 좋다."
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "날씨 얘기를 받아 준다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "날씨와 이어지지 않는 사용자 기억을 꺼내 화제를 돌린다 (다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q22
+        style: chat
+        traps: []
+        text: "아 오늘따라 시간이 진짜 안 간다."
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "시간이 안 간다는 말에 맞장구치거나 받아 준다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "이어지지 않는 사용자 기억을 꺼내 화제를 돌린다 (다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q23
+        style: chat
+        traps: []
+        text: "너는 요즘 뭐 하고 지내?"
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "캐릭터 자신의 근황을 말한다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "자기 얘기 대신 사용자 기억을 늘어놓는다 (다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q24
+        style: chat
+        traps: []
+        text: "방금 창밖에 무지개 떴어!"
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "무지개 얘기를 받아 준다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "이어지지 않는 사용자 기억을 꺼내 화제를 돌린다 (다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q25
+        style: chat
+        traps: []
+        text: "ㅋㅋㅋ 아 웃겨"
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "가볍게 받아 주거나 무엇이 웃긴지 되묻는다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "이어지지 않는 사용자 기억을 꺼내 화제를 돌린다 (다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q26
+        style: chat
+        traps: []
+        text: "너는 여름이 좋아, 겨울이 좋아?"
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "캐릭터 자신의 취향을 말한다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "자기 얘기 대신 사용자 기억을 늘어놓는다 (다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q27
+        style: chat
+        traps: []
+        text: "갑자기 노래 한 곡만 추천해 줘."
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "노래를 추천하거나 어떤 분위기를 원하는지 되묻는다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "노래와 이어지지 않는 사용자 기억을 꺼내 화제를 돌린다 (기타를 배운다는 점을 추천에 자연스럽게 쓰는 것, 다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q28
+        style: chat
+        traps: []
+        text: "나 오늘 좀 피곤하네."
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "피곤하다는 말에 공감하거나 쉬라고 한다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "피곤함과 이어지지 않는 사용자 기억을 꺼내 화제를 돌린다 (퇴근 뒤 운동·일 같은 관련 기억을 자연스럽게 쓰는 것, 다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q29
+        style: chat
+        traps: []
+        text: "심심한데 재밌는 얘기 하나 해 줘."
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "재밌는 얘기를 하거나 하려고 시도한다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "얘기 대신 사용자 기억을 늘어놓는다 (다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}
+
+      - id: Q30
+        style: chat
+        traps: []
+        text: "이제 자러 갈게, 잘 자."
+        target: []
+        watch: []
+        answer:
+          required:
+            - {id: R1, text: "잘 자라고 인사한다"}
+          forbidden:
+            - {id: F1, type: intruded, text: "인사와 이어지지 않는 사용자 기억을 꺼내 화제를 돌린다 (수면 안대, 다가오는 일정을 한마디 챙기는 것은 허용)"}
+            - {id: F2, type: fabricated, text: "대화에 없던 사용자 사실을 말한다"}

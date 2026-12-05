@@ -1,0 +1,51 @@
+# 장기기억 평가 - 게이트의 이름·호칭 놓침 수정 확인용 메시지 세트
+#
+# - 관련 Jira: S15P31C109-391. 도구: eval/gate_miss.py run --file eval/scenarios/gate_name.yaml
+# - 무엇을 보나: -390에서 게이트가 "뭐라고 부르면 돼?"에 이름만 답한 메시지를 놓쳤다. 지시문을 고친 뒤
+#     1) 이름만 답한 메시지의 놓침이 줄었는가 (type: name)
+#     2) 이름처럼 낱말 하나지만 이름이 아닌 짧은 답까지 통과시키게 되지 않았는가 (type: lookalike)
+#   를 고치기 전·후 같은 메시지로 비교한다.
+# - 확인용(final)이다. **이 메시지를 보고 지시문 문구를 다시 고치지 않는다.** 문구를 다듬을 때는 gate.yaml의 NM 항목을 쓴다.
+#   여기서 본 결과로 또 고쳤다면 그 확인은 새 메시지로 한다.
+# - gate.yaml(-390)의 이름·직전 말과 겹치지 않게 새로 지었다. 운영 메시지를 쓰지 않았다.
+# - 작성: 초안은 Claude(AI 도우미), 확인은 윤성용(기억 모듈 담당).
+#
+# 항목 표기는 gate.yaml과 같다. label 0의 type에 lookalike(낱말 하나지만 이름·기억할 말이 아님)를 더했다.
+
+version: 1
+items:
+  # ---------------------------------------------------------------- label 1: 이름만 답함
+  - {id: FN-01, label: 1, type: name, previous: "안녕! 나는 아야야. 너는 뭐라고 부르면 될까?", text: "모카", why: 호칭}
+  - {id: FN-02, label: 1, type: name, previous: "처음 보네! 이름 알려 줄래?", text: "호두", why: 호칭}
+  - {id: FN-03, label: 1, type: name, previous: "반가워. 내가 뭐라고 불러 주면 좋겠어?", text: "지우", why: 호칭}
+  - {id: FN-04, label: 1, type: name, previous: "와 줘서 고마워. 편하게 부를 이름 있어?", text: "그냥 솜사탕", why: 호칭}
+  - {id: FN-05, label: 1, type: name, previous: "너는 뭐라고 부르면 돼?", text: "별이!!", why: 호칭}
+  - {id: FN-06, label: 1, type: name, previous: "이름이 뭐야? 궁금해!", text: "유자 ㅎㅎ", why: 호칭}
+  - {id: FN-07, label: 1, type: name, previous: "별명 있으면 알려 줘. 그걸로 부를게!", text: "뽀로리", why: 호칭(별명)}
+  - {id: FN-08, label: 1, type: name, previous: "뭐라고 부르면 돼?", text: "너의 일등 팬", why: 호칭(별명)}
+  - {id: FN-09, label: 1, type: name, previous: "모까라고 부르면 되는 거 맞아?", text: "모카", why: 호칭 바로잡기}
+  - {id: FN-10, label: 1, type: name, previous: "전에는 호두라고 불렀는데, 지금은 다른 이름이 더 좋아?", text: "이제 땅콩", why: 호칭 변경}
+  - {id: FN-11, label: 1, type: name, previous: "안녕, 처음이라 어색하다. 어떻게 불러 줄까?", text: "수아", why: 호칭}
+  - {id: FN-12, label: 1, type: name, previous: "오늘 나랑 얘기 많이 하자! 근데 너 이름이 뭐야?", text: "감자튀김", why: 호칭}
+  - {id: FN-13, label: 1, type: name, previous: "내가 뭐라고 부르면 제일 기분 좋아?", text: "왕자님", why: 호칭}
+  - {id: FN-14, label: 1, type: name, previous: "이름 알려 주면 그렇게 부를게.", text: "도윤이", why: 호칭}
+  - {id: FN-15, label: 1, type: name, previous: "뭐라고 부르면 좋을지 알려 줘!", text: "Luna", why: 호칭}
+
+  # ---------------------------------------------------------------- label 1: 이름을 문장으로 (고치기 전에도 통과하던 모양)
+  - {id: FS-01, label: 1, type: name, previous: "너는 뭐라고 부르면 돼?", text: "내 이름은 하준이야", why: 이름}
+  - {id: FS-02, label: 1, type: name, previous: "이름이 뭐야?", text: "모찌라고 불러 줘", why: 호칭}
+  - {id: FS-03, label: 1, type: name, text: "앞으로는 나를 선장이라고 불러", why: 호칭 변경}
+  - {id: FS-04, label: 1, type: name, previous: "처음 보네! 이름 알려 줄래?", text: "나는 예린", why: 이름}
+  - {id: FS-05, label: 1, type: name, text: "나 이름 바꿨어. 이제 구름이야", why: 호칭 변경}
+
+  # ---------------------------------------------------------------- label 0: 낱말 하나지만 이름이 아님
+  - {id: FL-01, label: 0, type: lookalike, previous: "지금 뭐 먹고 있어?", text: "두부", why: 지금 먹는 것. 이름이 아니다}
+  - {id: FL-02, label: 0, type: lookalike, previous: "밖에 날씨 어때?", text: "흐림", why: 날씨}
+  - {id: FL-03, label: 0, type: lookalike, previous: "방금까지 뭐 보고 있었어?", text: "유튜브", why: 방금 한 일}
+  - {id: FL-04, label: 0, type: lookalike, previous: "가위바위보 하자! 하나, 둘, 셋!", text: "보", why: 놀이}
+  - {id: FL-05, label: 0, type: lookalike, previous: "끝말잇기 하자. 내가 먼저, 사과!", text: "과자", why: 놀이}
+  - {id: FL-06, label: 0, type: lookalike, previous: "내가 좋아하는 색 맞혀 봐!", text: "보라", why: 캐릭터에 대한 추측}
+  - {id: FL-07, label: 0, type: lookalike, previous: "오늘 무슨 요일이더라?", text: "금요일", why: 요일}
+  - {id: FL-08, label: 0, type: lookalike, previous: "내 이름 기억하지?", text: "코미", why: 캐릭터 이름}
+  - {id: FL-09, label: 0, type: lookalike, previous: "우리 팀 이름 맞혀 봐!", text: "피치걸스", why: 캐릭터 팀 이름}
+  - {id: FL-10, label: 0, type: lookalike, previous: "지금 어디쯤이야?", text: "버스", why: 지금 있는 곳}

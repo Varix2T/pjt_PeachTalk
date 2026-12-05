@@ -1,0 +1,51 @@
+# 임베딩 거리 분포 측정용 문장 쌍 (S15P31C109-82)
+#
+# 목적: "어느 거리부터 무관한 기억인가"(하한)를 정하기 위한 재료. 실행 도구는 eval/embedding_distance.py.
+# - facts: 저장되는 기억 문장. memory-schema.md 규칙대로 3인칭 한 문장, 지금 상태만.
+# - queries: 사용자가 나중에 던질 법한 말. related에 그 질문에 꺼내 쓰면 좋은 기억의 id를 적는다. 없으면 [].
+# - tag 설명
+#   time_window: 뜻은 멀지만 일정이 가까워서 꺼내야 하는 쌍. 의미 검색이 놓치는 게 "정상"이고 시간 창 갈래가 맡는다(전략 §6.1).
+#   recall: 기억 자체를 묻는 말. 의미 검색이 반드시 잡아야 한다.
+# - 이 목록은 개발용(dev)이다. 숫자는 임베딩 모델을 바꾸면 다시 잰다. 발표용 성능 수치에는 쓰지 않는다.
+
+model_note: GMS text-embedding-3-small, 1536차원, 코사인 거리(pgvector <=>). 단위 벡터라 L2 순서와 같다.
+
+facts:
+  - {id: F01, kind: schedule,   text: "사용자는 10월 21일 오후 2시에 피치회사 면접이 있다."}
+  - {id: F02, kind: preference, text: "사용자는 매운 음식을 잘 못 먹지만 순한 로제 떡볶이는 좋아한다."}
+  - {id: F03, kind: preference, text: "사용자는 아이스 아메리카노를 매일 마신다."}
+  - {id: F04, kind: fact,       text: "사용자는 통계학과를 졸업했고 데이터 직무 취업을 준비하고 있다."}
+  - {id: F05, kind: fact,       text: "사용자는 고양이 두 마리(나비, 콩이)를 키운다."}
+  - {id: F06, kind: schedule,   text: "사용자는 11월 3일에 친구와 부산 여행을 간다."}
+  - {id: F07, kind: episode,    text: "사용자는 지난주 발표에서 긴장해 말을 더듬어 속상해했다."}
+  - {id: F08, kind: preference, text: "사용자는 공포 영화를 싫어하고 로맨틱 코미디를 좋아한다."}
+  - {id: F09, kind: fact,       text: "사용자는 서울 마포구에서 혼자 산다."}
+  - {id: F10, kind: schedule,   text: "사용자는 10월 25일 오전 10시에 치과 예약이 있다."}
+  - {id: F11, kind: preference, text: "사용자는 밤에 잠이 잘 안 와서 새벽 2시쯤 잔다."}
+  - {id: F12, kind: fact,       text: "사용자의 생일은 6월 10일이다."}
+  - {id: F13, kind: episode,    text: "사용자는 어릴 때 피아노를 7년 배웠고 다시 치고 싶어 한다."}
+  - {id: F14, kind: preference, text: "사용자는 운동 중에서 러닝을 좋아하고 헬스장은 지루해한다."}
+  - {id: F15, kind: schedule,   text: "사용자는 12월 5일에 토익 시험을 본다."}
+  - {id: F16, kind: fact,       text: "사용자는 형이 한 명 있고 형은 대구에 산다."}
+
+queries:
+  - {id: Q01, text: "면접 준비 어떻게 하지, 너무 떨린다",            related: [F01, F04]}
+  - {id: Q02, text: "오늘 저녁에 떡볶이 먹을까?",                   related: [F02]}
+  - {id: Q03, text: "커피 한 잔 하고 싶다",                         related: [F03]}
+  - {id: Q04, text: "데이터 분석가 되려면 뭘 공부해야 할까",         related: [F04]}
+  - {id: Q05, text: "우리 집 고양이가 자꾸 울어",                   related: [F05]}
+  - {id: Q06, text: "여행 가서 뭐 먹지",                            related: [F06, F02]}
+  - {id: Q07, text: "발표만 하면 너무 떨려",                        related: [F07]}
+  - {id: Q08, text: "주말에 영화 볼까 하는데 추천해 줘",            related: [F08]}
+  - {id: Q09, text: "혼자 사니까 가끔 외롭다",                      related: [F09]}
+  - {id: Q10, text: "이가 아프다",                                  related: [F10]}
+  - {id: Q11, text: "요즘 잠을 잘 못 자",                           related: [F11]}
+  - {id: Q12, text: "내 생일 언제인지 기억해?",                     related: [F12], tag: recall}
+  - {id: Q13, text: "악기 하나 배우고 싶어",                        related: [F13]}
+  - {id: Q14, text: "운동 시작하려고 하는데 뭐가 좋을까",           related: [F14]}
+  - {id: Q15, text: "영어 공부 어떻게 해?",                         related: [F15]}
+  - {id: Q16, text: "형이랑 싸웠어",                                related: [F16]}
+  - {id: Q17, text: "오늘 날씨 좋다",                               related: []}
+  - {id: Q18, text: "심심해 뭐 하지",                               related: []}
+  - {id: Q19, text: "내일 면접인데 저녁 뭐 먹지",                   related: [F01, F02], tag: time_window}
+  - {id: Q20, text: "나 면접 취소됐다고 했었나?",                   related: [F01], tag: recall}

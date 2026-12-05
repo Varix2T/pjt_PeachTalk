@@ -1,0 +1,85 @@
+name: peachtalk-427-gms100
+services:
+  db:
+    extends:
+      file: ../ci/compose.yaml
+      service: db
+  redis:
+    extends:
+      file: ../ci/compose.yaml
+      service: redis
+  api:
+    image: peachtalk-fork-loadtest-api:f7a14e5
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      SPRING_CONFIG_IMPORT: ""
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: peachtalk_ci
+      DB_USERNAME: peachtalk_ci
+      DB_PASSWORD: ci_only_password
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      AI_CLIENT: fastapi
+      AI_BASE_URL: http://ai:8000
+      AI_GUARDRAIL_CLIENT: fake
+      AI_TTS_CLIENT: fake
+      AI_MEMBER_EVENT_CLIENT: fake
+      STORAGE_TYPE: fake
+      PAYMENT_GATEWAY: fake
+      MAIL_CLIENT: fake
+      RENEWAL_ENABLED: "false"
+      FIRST_PAYMENT_RECOVERY_ENABLED: "false"
+      REFUND_RECOVERY_ENABLED: "false"
+      SPRING_JPA_SHOW_SQL: "false"
+    ports:
+      - "127.0.0.1::8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  gms-budget:
+    environment:
+      GMS_CALL_LIMIT: "300"
+    image: peachtalk-427-gms-ai:f7a14e5
+    command: ["python", "-m", "uvicorn", "gms_budget_proxy:app", "--app-dir", "/harness", "--host", "0.0.0.0", "--port", "8001", "--no-access-log", "--ssl-keyfile", "/cert/key.pem", "--ssl-certfile", "/cert/cert.pem"]
+    volumes:
+      - ./results/gms-tls:/cert:ro
+      - ./gms_budget_proxy.py:/harness/gms_budget_proxy.py:ro
+    networks: [default, gms-egress]
+  ai:
+    image: peachtalk-427-gms-ai:f7a14e5
+    volumes:
+      - ./results/gms-tls/ca-bundle.pem:/cert/ca-bundle.pem:ro
+    env_file: ./results/gms100-secret.env
+    environment:
+      APP_ENV: local
+      SSL_CERT_FILE: /cert/ca-bundle.pem
+      DATABASE_URL: postgresql+psycopg://peachtalk_ci:ci_only_password@db:5432/peachtalk_ci
+      MEMORY_WORKER_ENABLED: "false"
+      GMS_MODEL: gpt-6.1-sol
+      GMS_PROTOCOL: openai
+      GMS_CHAT_URL: https://gms-budget:8001/v1/chat/completions
+      GMS_BASE_URL: https://gms-budget:8001/v1
+      GUARDRAIL_MODEL: gpt-5.6-luna
+      GUARDRAIL_CHAT_COMPLETIONS_URL: https://gms-budget:8001/v1/chat/completions
+      EMBEDDING_URL: https://gms-budget:8001/v1/embeddings
+      GMS_TIMEOUT_SECONDS: "25"
+      CHAT_TIMEOUT_SECONDS: "25"
+    depends_on:
+      db:
+        condition: service_healthy
+      gms-budget:
+        condition: service_started
+  k6:
+    image: grafana/k6:1.4.2
+    profiles: [test]
+    volumes:
+      - ./smoke.js:/scripts/smoke.js:ro
+      - ./results:/results
+    command: ["run", "/scripts/smoke.js"]
+networks:
+  gms-egress: {}
+  default:
+    internal: true

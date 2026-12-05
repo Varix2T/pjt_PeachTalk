@@ -1,0 +1,26 @@
+# 실제 환경변수·비밀 설정 제외
+.env
+.env.*
+!.env.example
+
+# 로컬 Python 환경·캐시 제외
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 테스트·개발 자료 제외
+tests/
+docs/
+eval/
+.pytest.ini
+pytest.ini
+requirements-dev.txt
+
+# 버전 관리·편집기 파일 제외
+.git/
+.vscode/
+.idea/

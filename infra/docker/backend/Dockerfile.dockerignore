@@ -1,0 +1,14 @@
+# 실제 환경변수·비밀 설정 제외
+.env
+.env.*
+!.env.example
+
+# 로컬 빌드 결과·로그 제외
+**/target/
+*.log
+
+# 편집기·버전 관리 파일 제외
+.git/
+.idea/
+.vscode/
+*.iml

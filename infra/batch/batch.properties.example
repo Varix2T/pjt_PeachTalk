@@ -1,0 +1,14 @@
+# Template only. Store populated batch.properties outside Git on EC2.
+# prod does not load application-local.properties: use Spring property names.
+spring.datasource.url=jdbc:postgresql://db:5432/peachtalk
+spring.datasource.username=REPLACE_WITH_APPROVED_BATCH_DB_ROLE
+spring.datasource.password=REPLACE_ON_SERVER
+spring.data.redis.host=redis
+spring.data.redis.port=6379
+spring.data.redis.password=REPLACE_ON_SERVER
+spring.jpa.show-sql=false
+
+# Apply the API Flyway migrations required by the selected Batch source first.
+# Existing Batch initialization runs DDL in batch schema on startup.
+# Check role/schema permissions and initialization result before first startup.
+# Disabling the schedules does not prevent schema initialization.

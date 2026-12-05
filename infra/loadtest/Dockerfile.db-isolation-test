@@ -1,0 +1,2 @@
+FROM peachtalk-427-gms-ai:f7a14e5
+RUN python -m pip install --no-cache-dir pytest==9.1.1

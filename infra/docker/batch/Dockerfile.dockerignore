@@ -1,0 +1,21 @@
+# Allow only Maven inputs; no local settings, keys or build artifacts.
+**
+!pom.xml
+!mvnw
+!.mvn/
+!.mvn/**
+!common/
+!common/pom.xml
+!common/src/
+!common/src/**
+!api/
+!api/pom.xml
+!batch/
+!batch/pom.xml
+!batch/src/
+!batch/src/**
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/target/

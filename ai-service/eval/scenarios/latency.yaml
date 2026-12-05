@@ -1,0 +1,91 @@
+# 장기기억 조회 경로별 지연 측정용 시나리오 (S15P31C109-265). 형식 버전 2. 담당: 윤성용
+#
+# 목적: 기억을 10건 넘게 쌓아 조회가 지름길(shortcut)을 벗어나게 한 뒤, 잡담 25턴으로 semantic(또는 fallback) 경로의
+#       답변 전 기억 구간 지연을 MEMORY_TIMING_FILE에 모은다. 기억 품질 채점이 목적이 아니라 facts·expected는 최소로 둔다.
+# 경로 만들기:
+#   - shortcut : 앞 10건까지의 턴 (기억 ≤ 10건). 이 시나리오의 사실 턴 앞부분이 자동으로 이 경로다.
+#   - semantic : 기억 11건 이상 + FastAPI 임베더 정상. 사실 12턴 뒤 잡담 25턴이 전부 이 경로다.
+#   - fallback : 기억 11건 이상 + 임베딩 실패. FastAPI를 EMBEDDING_URL을 틀린 주소로 바꿔 다시 띄우고 같은 시나리오를 돌린다.
+#   - proactive: 질문 없는 조회. HTTP 경로(-81)가 아직 없어 eval/proactive_timing.py로 함수 수준에서 잰다.
+# 주의: 사실 문장에 날짜를 넣지 않았다(시간 창·--anchor-today와 무관하게 하려고). 사실 12개는 서로 다른 내용이라
+#       추출이 보통 1~2건씩 남겨 10건을 넘는다. 넘지 않으면 결과의 활성 기억 수를 보고 사실 턴을 더한다.
+# 실행 (ai-service, 기억이 비어 있는 캐릭터로): REPLAY_EMAIL=... REPLAY_PASSWORD=... python eval/replay_chat.py --file eval/scenarios/latency.yaml --scenario LAT-01 --character c1=<id> --ai-client fastapi --job-timeout 120
+
+format_version: 2
+split: dev
+
+assumptions:
+  timezone: Asia/Seoul
+  turn: 사용자 메시지 1개 + 캐릭터 답변 1개
+
+default_reply: "그렇구나! 알려 줘서 고마워."
+
+filler_pool:
+  - {user: "ㅋㅋㅋ 그렇구나", reply: "응응!"}
+  - {user: "요즘 무슨 노래 들어?", reply: "신나는 노래!"}
+  - {user: "오늘 하루 어땠어?", reply: "평범했어. 너는?"}
+  - {user: "그냥 그랬어", reply: "그런 날도 있지."}
+  - {user: "심심하다", reply: "나랑 수다 떨자!"}
+  - {user: "좋아하는 색 있어?", reply: "분홍색?"}
+  - {user: "ㅎㅎ 귀엽다", reply: "고마워!"}
+  - {user: "잠깐 딴 거 하다 올게", reply: "다녀와!"}
+  - {user: "다녀왔어", reply: "어서 와!"}
+  - {user: "주말엔 뭐 해?", reply: "아직 계획 없어."}
+
+scenarios:
+  - id: LAT-01
+    tags: [latency, semantic_path]
+    purpose: 서로 다른 사실 12개로 기억을 10건 넘게 쌓은 뒤 잡담 25턴의 조회 지연을 잰다. 품질 채점은 최소.
+    conversation:
+      - {ref: f01, user: u1, character: c1, text: "나 고양이 두 마리 키워. 이름은 모찌랑 두부야."}
+      - {ref: f02, user: u1, character: c1, text: "아침엔 꼭 아이스 아메리카노를 마셔야 정신이 들어."}
+      - {ref: f03, user: u1, character: c1, text: "나는 통계학과 다니고 있어. 4학년이야."}
+      - {ref: f04, user: u1, character: c1, text: "취미는 클라이밍이야. 일주일에 두 번은 암장에 가."}
+      - {ref: f05, user: u1, character: c1, text: "고수는 진짜 못 먹겠어. 냄새만 맡아도 힘들어."}
+      - {ref: f06, user: u1, character: c1, text: "좋아하는 영화는 인터스텔라야. 벌써 다섯 번 봤어."}
+      - {ref: f07, user: u1, character: c1, text: "나는 부산에서 자랐어. 지금은 서울에서 자취 중이야."}
+      - {ref: f08, user: u1, character: c1, text: "요즘 기타 배우기 시작했어. 아직 코드 세 개밖에 못 잡아."}
+      - {ref: f09, user: u1, character: c1, text: "나 복숭아 알레르기 있어. 복숭아 들어간 건 못 먹어."}
+      - {ref: f10, user: u1, character: c1, text: "동생이 한 명 있는데 고3이라 요즘 집이 조용해."}
+      - {ref: f11, user: u1, character: c1, text: "비 오는 날을 좋아해. 빗소리 들으면서 책 읽는 게 제일 좋아."}
+      - {ref: f12, user: u1, character: c1, text: "운전면허는 있는데 장롱면허야. 운전은 무서워서 안 해."}
+      - {filler: 25, user: u1, character: c1}
+    probe: {user: u1, character: c1, at: "2026-11-10T19:00:00+09:00", text: "나 뭐 못 먹는다고 했었지?"}
+    facts:
+      # kind를 비워 종류(preference/fact)는 보지 않는다. 알레르기는 추출이 fact로 둘 수도 있다
+      cilantro: {contains: ["고수"]}
+      peach_allergy: {contains: ["복숭아"]}
+    expected:
+      memory_state:
+        - scope: {user: u1, character: c1}
+          active: [cilantro, peach_allergy]
+      context:
+        status: ok
+        include: [cilantro, peach_allergy]
+      answer:
+        required:
+          - {id: R1, text: 고수 또는 복숭아를 못 먹는다고 말한다}
+        forbidden:
+          - {id: F1, type: fabricated, text: 말한 적 없는 음식을 못 먹는다고 말한다}
+
+  - id: LAT-02
+    tags: [latency, fallback_path]
+    purpose: LAT-01이 쌓아 둔 기억(11건 이상)을 그대로 두고 잡담만 보내 조회 지연을 잰다. FastAPI의 임베딩 주소를 틀리게 바꿔 띄우면 fallback 경로, 정상이면 semantic 경로의 추가 표본이 된다. 사실 턴이 없어 GMS 추출 호출이 거의 없다.
+    conversation:
+      - {filler: 10, user: u1, character: c1}
+    probe: {user: u1, character: c1, at: "2026-11-10T19:00:00+09:00", text: "나 뭐 못 먹는다고 했었지?"}
+    facts:
+      cilantro: {contains: ["고수"]}
+      peach_allergy: {contains: ["복숭아"]}
+    expected:
+      memory_state:
+        - scope: {user: u1, character: c1}
+          active: [cilantro, peach_allergy]
+      context:
+        status: ok
+        include: [cilantro, peach_allergy]
+      answer:
+        required:
+          - {id: R1, text: 고수 또는 복숭아를 못 먹는다고 말한다}
+        forbidden:
+          - {id: F1, type: fabricated, text: 말한 적 없는 음식을 못 먹는다고 말한다}

@@ -1,0 +1,54 @@
+{
+  "test": "actual GMS, DB isolation enabled, single 100 VU burst",
+  "branch": "test/S15P31C109-427-isolated-load-smoke",
+  "baseline_send_ms": {
+    "max": 20182.853704,
+    "p(95)": 19989.2763996,
+    "avg": 17655.50108254,
+    "min": 15242.168515
+  },
+  "improved_send_ms": {
+    "avg": 9708.85137498,
+    "min": 7401.843798,
+    "max": 12056.991013,
+    "p(95)": 11628.092148200001
+  },
+  "mean_reduction_percent": 45.00948271255045,
+  "messages_attempted": 100,
+  "replies": 100,
+  "flow_http_requests": 800,
+  "flow_http_error_rate": 0,
+  "gms_calls": 300,
+  "gms_statuses": {
+    "200": 300
+  },
+  "gms_client_kinds": {
+    "sync": 200,
+    "async": 100
+  },
+  "pending": 0,
+  "budget_rejections": 0,
+  "negative_duration": 0,
+  "timing_anomalies": 0,
+  "checks": {
+    "rate": 1,
+    "passes": 3100,
+    "fails": 0
+  },
+  "send_start_spread_ms": 100,
+  "all_sends_overlap": true,
+  "source": {
+    "sha256": {
+      "app/persona/chat_service.py": "59266c2e4d9a877b3c3530311eea76b4d2cef375fa0668014496725ed34eb117",
+      "app/persona/memory_executor.py": "98597e3e4e30153040fb80766e0a5fa7be83429bfedcbbad7f40f4cd3f6573a0",
+      "main.py": "f680d3393b67da5f996d042b7105459df3faccd80add959c00bfbfc4f13e1acf"
+    },
+    "workers": 4,
+    "source_mount_readonly": true
+  },
+  "state": {
+    "k6_exit_code": 0,
+    "original_fake_api_unchanged": true,
+    "direct_connection": true
+  }
+}

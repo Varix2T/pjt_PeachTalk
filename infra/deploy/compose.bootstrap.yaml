@@ -1,0 +1,20 @@
+services:
+  db:
+    secrets:
+      - db_bootstrap_sql
+    volumes:
+      - type: bind
+        source: /srv/peachtalk/deploy/services/10-db-accounts.sh
+        target: /docker-entrypoint-initdb.d/10-db-accounts.sh
+        read_only: true
+        bind:
+          create_host_path: false
+
+  redis:
+    mem_limit: 1g
+
+secrets:
+  db_bootstrap_sql:
+    file: /srv/peachtalk/secrets/services/db-bootstrap.sql
+  redis_config:
+    file: /srv/peachtalk/secrets/services/redis-policy-candidate.conf

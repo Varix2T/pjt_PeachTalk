@@ -1,0 +1,70 @@
+// 기존 자동 CI와 별도인 EC2 백엔드 배포 절차. 기본값은 운영 읽기 전용 검사.
+pipeline {
+    agent { label 'peachtalk-ci' }
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 20, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '15'))
+    }
+    parameters {
+        string(name: 'BACKEND_IMAGE', defaultValue: '', description: '검증된 로컬 이미지 sha256 전체 ID')
+        string(name: 'SOURCE_SHA', defaultValue: '', description: '이미지 OCI revision과 일치하는 40자리 커밋')
+        booleanParam(name: 'DEPLOY', defaultValue: false, description: 'false는 운영 교체 없이 검사만 실행')
+    }
+    stages {
+        stage('배포 도구 준비') {
+            steps {
+                checkout scm
+                script {
+                    if (!(params.BACKEND_IMAGE ==~ /sha256:[a-f0-9]{64}/) ||
+                        !(params.SOURCE_SHA ==~ /[a-f0-9]{40}/)) {
+                        error('이미지 전체 ID와 소스 SHA를 확인하십시오.')
+                    }
+                }
+            }
+        }
+        stage('운영 DB 검사 및 선택적 배포') {
+            steps {
+                script {
+                    gitlabCommitStatus(
+                        name: params.DEPLOY ? 'jenkins/backend-deploy' : 'jenkins/backend-deploy-check',
+                        connection: gitLabConnection('gitlab-peachtalk-status'),
+                        builds: [[projectId: 's15-final/S15P31C109', revisionHash: params.SOURCE_SHA]]
+                    ) {
+                        withCredentials([
+                            sshUserPrivateKey(credentialsId: 'peachtalk-ec2-deploy-ssh',
+                                keyFileVariable: 'DEPLOY_KEY', usernameVariable: 'DEPLOY_USER'),
+                            file(credentialsId: 'peachtalk-ec2-known-hosts',
+                                variable: 'DEPLOY_KNOWN_HOSTS')
+                        ]) {
+                            withEnv(["RELEASE_IMAGE=${params.BACKEND_IMAGE}",
+                                     "RELEASE_SHA=${params.SOURCE_SHA}",
+                                     "RELEASE_MODE=${params.DEPLOY ? 'deploy' : 'check'}"]) {
+                                sh '''
+                                    set +x
+                                    set -eu
+                                    test "$DEPLOY_USER" = ubuntu
+                                    mkdir -p .deploy-state
+                                    ssh -o BatchMode=yes -o IdentitiesOnly=yes \
+                                        -o StrictHostKeyChecking=yes \
+                                        -o UserKnownHostsFile="$DEPLOY_KNOWN_HOSTS" \
+                                        -o ConnectTimeout=10 -i "$DEPLOY_KEY" \
+                                        "$DEPLOY_USER@k15c109.p.ssafy.io" \
+                                        "python3 - '$RELEASE_IMAGE' '$RELEASE_SHA' '$RELEASE_MODE'" \
+                                        < infra/ci/deploy_backend.py > .deploy-state/result.json
+                                    cat .deploy-state/result.json
+                                '''
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: '.deploy-state/result.json', allowEmptyArchive: true
+        }
+    }
+}

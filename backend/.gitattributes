@@ -1,0 +1,4 @@
+/mvnw text eol=lf
+*.cmd text eol=crlf
+# Flyway 마이그레이션은 긴 문자열(캐릭터 설정)을 그대로 DB에 넣으므로 OS에 상관없이 LF로 받는다 (S15P31C109-273)
+*.sql text eol=lf

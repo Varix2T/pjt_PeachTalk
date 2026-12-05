@@ -1,0 +1,139 @@
+// peachtalk-ec2-ci only. Source job must have completed SUCCESS before triggering.
+pipeline {
+    agent { label 'peachtalk-ci' }
+    options {
+        gitLabConnection('gitlab-peachtalk-status')
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '15', artifactNumToKeepStr: '5'))
+    }
+    triggers {
+        upstream(upstreamProjects: 'peachtalk-dev-ci', threshold: hudson.model.Result.SUCCESS)
+    }
+    stages {
+        stage('Checkout deployment scripts') {
+            steps {
+                deleteDir()
+                script {
+                    if (env.JOB_NAME != 'peachtalk-ec2-ci') {
+                        error('This pipeline is restricted to peachtalk-ec2-ci.')
+                    }
+                    def revision = checkout scm
+                    env.ADMIN_CHECKOUT_SHA = sh(returnStdout: true, script: 'git rev-parse HEAD').trim()
+                    env.DEPLOYMENT_CODE_SHA = env.ADMIN_CHECKOUT_SHA
+                    if (!(env.ADMIN_CHECKOUT_SHA ==~ /[0-9a-f]{40}/) || revision.GIT_COMMIT != env.ADMIN_CHECKOUT_SHA) {
+                        error('Deployment script checkout mismatch')
+                    }
+                    def policy = load 'infra/ci/admin_trigger.groovy'
+                    def causes = currentBuild.getBuildCauses()
+                    env.ADMIN_TRIGGER_BUILD = policy.sourceBuild(causes)
+                    def superseded = causes.findAll { it.upstreamBuild && it.upstreamBuild.toString() != env.ADMIN_TRIGGER_BUILD }
+                    sh 'mkdir -p .ci-state'
+                    writeFile file: '.ci-state/queued-skips.txt',
+                        text: superseded.collect { it.upstreamBuild.toString() }.unique().join('\n')
+                    sh '''python3.11 - <<'PY'
+import json
+from pathlib import Path
+numbers = Path('.ci-state/queued-skips.txt').read_text().splitlines()
+assert all(number.isdecimal() and int(number) > 0 for number in numbers)
+records = [dict(result='SKIPPED_STALE', producer_build=number) for number in numbers]
+Path('.ci-state/queued-skips.json').write_text(json.dumps(records) + '\\n')
+PY'''
+                }
+            }
+        }
+        stage('Resolve original CI revision') {
+            steps {
+                script {
+                    def selection = env.ADMIN_TRIGGER_BUILD ? specific(env.ADMIN_TRIGGER_BUILD) : lastSuccessful(stable: true)
+                    copyArtifacts projectName: 'peachtalk-dev-ci', selector: selection,
+                        filter: '.ci-state/source-sha.txt', target: '.ci-state/source',
+                        includeBuildNumberInTargetPath: true, optional: false
+                    env.ADMIN_SOURCE_BUILD = sh(returnStdout: true,
+                        script: 'python3.11 infra/ci/deploy_admin.py source-build .ci-state/source').trim()
+                    if (env.ADMIN_TRIGGER_BUILD && env.ADMIN_SOURCE_BUILD != env.ADMIN_TRIGGER_BUILD) {
+                        error('Source revision does not belong to the upstream build')
+                    }
+                    env.RELEASE_SOURCE_SHA = readFile(".ci-state/source/${env.ADMIN_SOURCE_BUILD}/.ci-state/source-sha.txt").trim()
+                    if (!(env.RELEASE_SOURCE_SHA ==~ /[0-9a-f]{40}/)) {
+                        error('Invalid upstream source revision')
+                    }
+                    writeFile file: '.ci-state/source-sha.txt', text: env.RELEASE_SOURCE_SHA + '\n'
+                }
+            }
+        }
+        stage('Validate and deploy pinned release') {
+            steps {
+                script {
+                    try {
+                        gitlabCommitStatus(name: "jenkins/${env.JOB_NAME}",
+                            builds: [[projectId: 's15-final/S15P31C109', revisionHash: env.RELEASE_SOURCE_SHA]]) {
+                            deployPinnedRelease()
+                        }
+                    } catch (Exception failure) {
+                        if (env.DEPLOY_STALE != 'true') {
+                            throw failure
+                        }
+                        unstable('SKIPPED_STALE: dev moved before deployment started')
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: '.ci-state/source-sha.txt,.ci-state/admin-*.json,.ci-state/admin-dist.tar.gz',
+                allowEmptyArchive: true
+            archiveArtifacts artifacts: '.ci-state/service-*.json', allowEmptyArchive: true
+            archiveArtifacts artifacts: '.ci-state/production-release.json,.ci-state/queued-skips.json,.ci-state/release-admission.json', allowEmptyArchive: true
+        }
+    }
+}
+
+def deployPinnedRelease() {
+    stage('Fetch deployment manifests') {
+        copyArtifacts projectName: 'peachtalk-dev-ci', selector: specific(env.ADMIN_SOURCE_BUILD),
+            filter: '.ci-state/admin-manifest.json,.ci-state/service-manifest.json',
+            target: '.ci-state/incoming', fingerprintArtifacts: true,
+            includeBuildNumberInTargetPath: true, optional: false
+        sh 'cp ".ci-state/incoming/$ADMIN_SOURCE_BUILD/.ci-state/service-manifest.json" .ci-state/service-manifest.json'
+    }
+    stage('Admit and pin release') {
+        withCredentials([gitUsernamePassword(credentialsId: 'gitlab-peachtalk-read', gitToolName: 'Default')]) {
+            def candidate = sh(returnStdout: true, script: 'python3.11 infra/ci/deploy_admin.py admit').trim()
+            if (candidate == 'SKIPPED_STALE') {
+                env.DEPLOY_STALE = 'true'
+                currentBuild.description = "SKIPPED_STALE: dev-ci #${env.ADMIN_SOURCE_BUILD}"
+                error('SKIPPED_STALE: dev moved before deployment started')
+            }
+            env.ADMIN_CHECKOUT_SHA = candidate
+            // Only artifacts/images move to the admitted revision. Keep deployment
+            // code at the reviewed checkout for this entire build.
+            sh 'test "$(git rev-parse HEAD)" = "$DEPLOYMENT_CODE_SHA"'
+            currentBuild.description = "Production: dev-ci #${env.ADMIN_SOURCE_BUILD}, ${candidate.take(12)}"
+        }
+    }
+    stage('Verify and restore admin artifact') {
+        copyArtifacts projectName: 'peachtalk-dev-ci', selector: specific(env.ADMIN_SOURCE_BUILD),
+            filter: '.ci-state/admin-dist.tar.gz', target: '.ci-state/incoming',
+            fingerprintArtifacts: true, includeBuildNumberInTargetPath: true, optional: false
+        sh 'python3.11 infra/ci/deploy_admin.py restore'
+    }
+    stage('Deploy and verify services') {
+        withCredentials([
+            sshUserPrivateKey(credentialsId: 'peachtalk-ec2-deploy-ssh', keyFileVariable: 'DEPLOY_KEY', usernameVariable: 'DEPLOY_USER'),
+            file(credentialsId: 'peachtalk-ec2-known-hosts', variable: 'DEPLOY_KNOWN_HOSTS')
+        ]) {
+            sh 'bash infra/ci/service_deploy.sh'
+        }
+    }
+    stage('Deploy and verify admin web') {
+        withEnv(['ADMIN_DEPLOY_AUTHORIZATION=ec2-ci-success']) {
+            sh 'bash infra/ci/admin_web.sh deploy'
+        }
+    }
+    stage('Record production revision for manual APK') {
+        sh 'python3.11 infra/ci/release_record.py'
+    }
+}

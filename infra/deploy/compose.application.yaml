@@ -1,0 +1,61 @@
+services:
+  ai:
+    image: ${AI_IMAGE:?AI_IMAGE를 지정해야 합니다}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_TIMEZONE: Asia/Seoul
+    volumes:
+      - type: bind
+        source: /srv/peachtalk/secrets/services/ai.env
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - data
+      - application
+    depends_on:
+      db:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    image: ${BACKEND_IMAGE:?BACKEND_IMAGE를 지정해야 합니다}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_CONFIG_IMPORT: file:/run/secrets/backend.properties
+      AI_CLIENT: fastapi
+      AI_BASE_URL: http://ai:8000
+    secrets:
+      - source: backend_settings
+        target: backend.properties
+    networks:
+      - data
+      - application
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  application:
+
+secrets:
+  backend_settings:
+    file: /srv/peachtalk/secrets/services/backend.properties

@@ -1,0 +1,179 @@
+{
+  "results": [
+    {
+      "vu": 100,
+      "metrics": {
+        "send_ms": {
+          "avg": 9708.85137498,
+          "min": 7401.843798,
+          "max": 12056.991013,
+          "p(95)": 11628.092148200001
+        },
+        "received_replies": {
+          "count": 100,
+          "rate": 4.774515275993994
+        },
+        "flow_requests": {
+          "count": 800,
+          "rate": 38.19612220795195
+        },
+        "flow_error_rate": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 800
+        },
+        "negative_duration": {
+          "rate": 0,
+          "count": 0
+        },
+        "timing_anomalies": {
+          "count": 0,
+          "rate": 0
+        },
+        "checks": {
+          "rate": 1,
+          "passes": 3100,
+          "fails": 0
+        }
+      },
+      "gms_calls": 300,
+      "statuses": {
+        "200": 300
+      },
+      "kinds": {
+        "sync": 200,
+        "async": 100
+      },
+      "pending": 0,
+      "budget_rejections": 0,
+      "source": {
+        "sha256": {
+          "app/persona/chat_service.py": "59266c2e4d9a877b3c3530311eea76b4d2cef375fa0668014496725ed34eb117",
+          "app/persona/memory_executor.py": "98597e3e4e30153040fb80766e0a5fa7be83429bfedcbbad7f40f4cd3f6573a0",
+          "main.py": "f680d3393b67da5f996d042b7105459df3faccd80add959c00bfbfc4f13e1acf"
+        },
+        "workers": 4,
+        "source_mount_readonly": true
+      },
+      "start_spread_ms": 100,
+      "all_sends_overlap": true
+    },
+    {
+      "vu": 150,
+      "metrics": {
+        "send_ms": {
+          "avg": 13326.046332639997,
+          "min": 9739.945064,
+          "max": 17511.867975,
+          "p(95)": 16601.5833197
+        },
+        "received_replies": {
+          "count": 150,
+          "rate": 4.988812521403253
+        },
+        "flow_requests": {
+          "count": 1200,
+          "rate": 39.910500171226026
+        },
+        "flow_error_rate": {
+          "fails": 1200,
+          "rate": 0,
+          "passes": 0
+        },
+        "negative_duration": {
+          "count": 0,
+          "rate": 0
+        },
+        "timing_anomalies": {
+          "count": 0,
+          "rate": 0
+        },
+        "checks": {
+          "rate": 1,
+          "passes": 4650,
+          "fails": 0
+        }
+      },
+      "gms_calls": 450,
+      "statuses": {
+        "200": 450
+      },
+      "kinds": {
+        "sync": 300,
+        "async": 150
+      },
+      "pending": 0,
+      "budget_rejections": 0,
+      "source": {
+        "sha256": {
+          "app/persona/chat_service.py": "59266c2e4d9a877b3c3530311eea76b4d2cef375fa0668014496725ed34eb117",
+          "app/persona/memory_executor.py": "98597e3e4e30153040fb80766e0a5fa7be83429bfedcbbad7f40f4cd3f6573a0",
+          "main.py": "f680d3393b67da5f996d042b7105459df3faccd80add959c00bfbfc4f13e1acf"
+        },
+        "workers": 4,
+        "source_mount_readonly": true
+      },
+      "start_spread_ms": 195,
+      "all_sends_overlap": true
+    },
+    {
+      "vu": 200,
+      "metrics": {
+        "send_ms": {
+          "max": 21656.351126,
+          "p(95)": 20894.20537645,
+          "avg": 16750.508905490005,
+          "min": 11712.28553
+        },
+        "received_replies": {
+          "count": 200,
+          "rate": 5.248670760253792
+        },
+        "flow_requests": {
+          "count": 1600,
+          "rate": 41.98936608203034
+        },
+        "flow_error_rate": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 1600
+        },
+        "negative_duration": {
+          "count": 0,
+          "rate": 0
+        },
+        "timing_anomalies": {
+          "count": 0,
+          "rate": 0
+        },
+        "checks": {
+          "rate": 1,
+          "passes": 6200,
+          "fails": 0
+        }
+      },
+      "gms_calls": 600,
+      "statuses": {
+        "200": 600
+      },
+      "kinds": {
+        "sync": 400,
+        "async": 200
+      },
+      "pending": 0,
+      "budget_rejections": 0,
+      "source": {
+        "sha256": {
+          "app/persona/chat_service.py": "59266c2e4d9a877b3c3530311eea76b4d2cef375fa0668014496725ed34eb117",
+          "app/persona/memory_executor.py": "98597e3e4e30153040fb80766e0a5fa7be83429bfedcbbad7f40f4cd3f6573a0",
+          "main.py": "f680d3393b67da5f996d042b7105459df3faccd80add959c00bfbfc4f13e1acf"
+        },
+        "workers": 4,
+        "source_mount_readonly": true
+      },
+      "start_spread_ms": 187,
+      "all_sends_overlap": true
+    }
+  ],
+  "new_paid_calls": 1050
+}

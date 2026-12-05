@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "PeachTalk",
+    "slug": "peachtalk",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/peachtalk-app-icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.peachtalk.app"
+    },
+    "android": {
+      "icon": "./assets/peachtalk-app-icon.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/peachtalk-adaptive-icon.png",
+        "backgroundColor": "#FFF8FA"
+      },
+      "package": "com.peachtalk.app",
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/peachtalk-splash.png",
+          "backgroundColor": "#FFF0F5",
+          "imageWidth": 240
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/peachtalk-notification-icon.png",
+          "color": "#F45B98",
+          "defaultChannel": "default"
+        }
+      ],
+      "expo-image"
+    ]
+  }
+}

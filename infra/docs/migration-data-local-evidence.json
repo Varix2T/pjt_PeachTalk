@@ -1,0 +1,43 @@
+{
+  "result": "PASSED",
+  "database_image": "sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d",
+  "checks": [
+    {
+      "scenario": "existing-profile",
+      "result": "PASSED",
+      "rules_checked": 3
+    },
+    {
+      "scenario": "empty-profile",
+      "result": "PASSED",
+      "rules_checked": 3
+    }
+  ],
+  "scope": "SQL and synthetic data only; old/new application compatibility is a separate deployment check.",
+  "baseline_files": [
+    "V1__create_member_tables.sql",
+    "V2__create_subscription_tables.sql",
+    "V3__insert_plan_seed.sql",
+    "V4__create_chat_tables.sql",
+    "V5__add_character_groups_and_public_fields.sql",
+    "V6__add_billing_tables.sql",
+    "V7__add_message_emotion.sql",
+    "V8__add_peachgirls_worldview_settings.sql",
+    "V9__add_message_client_message_id.sql",
+    "V10__update_character_tone_notes.sql",
+    "V11__update_character_tone_notes_v2.sql",
+    "V12__allow_cardless_canceled_contract.sql",
+    "V13__create_usage_charges.sql",
+    "V14__create_proactive_plans.sql",
+    "V15__add_proactive_settings.sql",
+    "V16__add_push_tokens.sql",
+    "V17__add_tts_voice.sql",
+    "V18__add_proactive_schedule_plans.sql",
+    "V19__create_character_images.sql",
+    "V20__add_character_bgm.sql",
+    "V21__add_payment_refunds.sql",
+    "V22__create_photocard_tables.sql",
+    "V23__add_character_hidden_at.sql",
+    "V24__create_character_events.sql"
+  ]
+}

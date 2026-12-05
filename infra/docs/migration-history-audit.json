@@ -1,0 +1,335 @@
+{
+  "source_sha": "732e56466fa1e2f165ef26f687357dc2e36cc412",
+  "files": [
+    {
+      "file": "V1__create_member_tables.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "IndexStmt",
+        "IndexStmt",
+        "CreateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: expected )",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected )"
+    },
+    {
+      "file": "V2__create_subscription_tables.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "CreateStmt",
+        "CreateStmt",
+        "IndexStmt",
+        "CreateStmt",
+        "IndexStmt",
+        "IndexStmt",
+        "CreateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: expected )",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected )"
+    },
+    {
+      "file": "V3__insert_plan_seed.sql",
+      "syntax": "VALID",
+      "statements": [
+        "InsertStmt",
+        "InsertStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: only CREATE TABLE/INDEX and ALTER TABLE ADD COLUMN are automatic",
+      "new_policy": "DATA_REHEARSAL_REQUIRED"
+    },
+    {
+      "file": "V4__create_chat_tables.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "CreateStmt",
+        "CreateStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "SUPPORTED",
+      "new_policy": "STRUCTURAL_REHEARSAL_REQUIRED_AT_DEPLOY"
+    },
+    {
+      "file": "V5__add_character_groups_and_public_fields.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "InsertStmt",
+        "AlterTableStmt",
+        "InsertStmt",
+        "InsertStmt",
+        "InsertStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: unsupported token",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint"
+    },
+    {
+      "file": "V6__add_billing_tables.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "CreateStmt",
+        "IndexStmt",
+        "CreateStmt",
+        "IndexStmt",
+        "IndexStmt",
+        "IndexStmt",
+        "AlterTableStmt",
+        "IndexStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint"
+    },
+    {
+      "file": "V7__add_message_emotion.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt"
+      ],
+      "legacy_policy": "SUPPORTED",
+      "new_policy": "STRUCTURAL_REHEARSAL_REQUIRED_AT_DEPLOY"
+    },
+    {
+      "file": "V8__add_peachgirls_worldview_settings.sql",
+      "syntax": "VALID",
+      "statements": [
+        "UpdateStmt",
+        "UpdateStmt",
+        "UpdateStmt",
+        "UpdateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: unsupported token",
+      "new_policy": "DATA_REHEARSAL_REQUIRED"
+    },
+    {
+      "file": "V9__add_message_client_message_id.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "SUPPORTED",
+      "new_policy": "STRUCTURAL_REHEARSAL_REQUIRED_AT_DEPLOY"
+    },
+    {
+      "file": "V10__update_character_tone_notes.sql",
+      "syntax": "VALID",
+      "statements": [
+        "UpdateStmt",
+        "UpdateStmt",
+        "UpdateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: unsupported token",
+      "new_policy": "DATA_REHEARSAL_REQUIRED"
+    },
+    {
+      "file": "V11__update_character_tone_notes_v2.sql",
+      "syntax": "VALID",
+      "statements": [
+        "UpdateStmt",
+        "UpdateStmt",
+        "UpdateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: unsupported token",
+      "new_policy": "DATA_REHEARSAL_REQUIRED"
+    },
+    {
+      "file": "V12__allow_cardless_canceled_contract.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt",
+        "AlterTableStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: expected add",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected add"
+    },
+    {
+      "file": "V13__create_usage_charges.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint"
+    },
+    {
+      "file": "V14__create_proactive_plans.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "IndexStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: expected ;",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected ;"
+    },
+    {
+      "file": "V15__add_proactive_settings.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt",
+        "AlterTableStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint"
+    },
+    {
+      "file": "V16__add_push_tokens.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt",
+        "CreateStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: existing columns must be nullable without a default; unsupported column constraint"
+    },
+    {
+      "file": "V17__add_tts_voice.sql",
+      "syntax": "VALID",
+      "statements": [
+        "InsertStmt",
+        "AlterTableStmt",
+        "UpdateStmt",
+        "UpdateStmt",
+        "UpdateStmt",
+        "CreateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: only CREATE TABLE/INDEX and ALTER TABLE ADD COLUMN are automatic",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected column"
+    },
+    {
+      "file": "V18__add_proactive_schedule_plans.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt",
+        "AlterTableStmt",
+        "IndexStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: expected add",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected add"
+    },
+    {
+      "file": "V19__create_character_images.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "IndexStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: expected ;",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected ;"
+    },
+    {
+      "file": "V20__add_character_bgm.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt",
+        "AlterTableStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: unsupported token",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: unsupported token"
+    },
+    {
+      "file": "V21__add_payment_refunds.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt",
+        "AlterTableStmt",
+        "CreateStmt",
+        "IndexStmt",
+        "IndexStmt",
+        "IndexStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: expected add",
+      "new_policy": "REVIEW_REQUIRED",
+      "review_reason": "STRUCTURAL_REHEARSAL_REQUIRED: valid PostgreSQL syntax, but compatibility not proven: MANUAL_MIGRATION_REVIEW_REQUIRED: expected add"
+    },
+    {
+      "file": "V22__create_photocard_tables.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "InsertStmt",
+        "CreateStmt",
+        "IndexStmt",
+        "CreateStmt",
+        "CreateStmt",
+        "CreateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: only CREATE TABLE/INDEX and ALTER TABLE ADD COLUMN are automatic",
+      "new_policy": "DATA_REHEARSAL_REQUIRED"
+    },
+    {
+      "file": "V23__add_character_hidden_at.sql",
+      "syntax": "VALID",
+      "statements": [
+        "AlterTableStmt"
+      ],
+      "legacy_policy": "SUPPORTED",
+      "new_policy": "STRUCTURAL_REHEARSAL_REQUIRED_AT_DEPLOY"
+    },
+    {
+      "file": "V24__create_character_events.sql",
+      "syntax": "VALID",
+      "statements": [
+        "CreateStmt",
+        "IndexStmt",
+        "IndexStmt",
+        "CreateStmt",
+        "IndexStmt",
+        "AlterTableStmt"
+      ],
+      "legacy_policy": "SUPPORTED",
+      "new_policy": "STRUCTURAL_REHEARSAL_REQUIRED_AT_DEPLOY"
+    },
+    {
+      "file": "V25__refine_peachgirls_chat_reactions.sql",
+      "syntax": "VALID",
+      "statements": [
+        "UpdateStmt"
+      ],
+      "legacy_policy": "REJECTED",
+      "legacy_reason": "MANUAL_MIGRATION_REVIEW_REQUIRED: unsupported token",
+      "new_policy": "DATA_REHEARSAL_REQUIRED"
+    }
+  ],
+  "scope": "Syntax and policy coverage only; not production approval."
+}

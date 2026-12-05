@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.peachfive</groupId>
+		<artifactId>peachtalk</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+		<relativePath>../pom.xml</relativePath>
+	</parent>
+	<artifactId>peachtalk-batch</artifactId>
+	<name>peachtalk-batch</name>
+	<!-- 선제발화 배치 서버 (S15P31C109-277). 메인 API와 따로 뜨는 실행 jar.
+	     HTTP 요청을 받지 않으므로 web 의존성이 없고, 스키마는 만들지 않는다(Flyway는 api에만) -->
+	<description>PeachTalk proactive message batch server</description>
+
+	<dependencies>
+		<!-- 공유 엔티티·리포지토리 (JPA·PostgreSQL 드라이버는 여기서 따라온다) -->
+		<dependency>
+			<groupId>com.peachfive</groupId>
+			<artifactId>peachtalk-common</artifactId>
+			<version>${project.version}</version>
+		</dependency>
+		<!-- Spring Batch: 잡 실행 기록(메타 테이블)은 batch 스키마에 둔다 (application.properties) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-batch</artifactId>
+		</dependency>
+		<!-- Boot 4.1부터 starter-batch에 JDBC 저장소가 빠져 있어, 메타 테이블을 DB에 두려면 따로 넣는다 -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-batch-jdbc</artifactId>
+		</dependency>
+		<!-- Redis: 발송 잡이 채팅 잠금(chat:lock)을 메인 API와 같은 키로 잡는다 (S15P31C109-279) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-redis</artifactId>
+		</dependency>
+		<!-- FastAPI 선제발화 호출용 RestClient + JSON. 웹 서버는 띄우지 않는다 (S15P31C109-279) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-restclient</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jackson</artifactId>
+		</dependency>
+		<!-- FCM 푸시 발송 (Firebase Admin SDK). peachtalk.push.client=fcm일 때만 쓰고, 서비스 계정 키 파일이 필요하다 (S15P31C109-280) -->
+		<dependency>
+			<groupId>com.google.firebase</groupId>
+			<artifactId>firebase-admin</artifactId>
+			<version>${firebase-admin.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- 실행 가능한 jar를 만드는 플러그인 (batch/target/*.jar) -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<!-- 테스트 실행 설정. 스캔 잡 스케줄은 테스트 중에 저절로 돌지 않게 끈다 -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<systemPropertyVariables>
+						<peachtalk.proactive.scan-cron>-</peachtalk.proactive.scan-cron>
+						<peachtalk.proactive.send-cron>-</peachtalk.proactive.send-cron>
+					</systemPropertyVariables>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

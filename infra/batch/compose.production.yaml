@@ -1,0 +1,12 @@
+# Merge after ../compose.batch.yaml. Manage Batch independently of API/AI/worker.
+name: peachtalk-batch
+services:
+  batch:
+    depends_on: !reset {}
+networks:
+  data:
+    external: true
+    name: ${BATCH_DATA_NETWORK:-peachtalk-prod_data}
+  application:
+    external: true
+    name: ${BATCH_APPLICATION_NETWORK:-peachtalk-prod_application}

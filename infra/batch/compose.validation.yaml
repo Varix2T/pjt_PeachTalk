@@ -1,0 +1,93 @@
+# Merge AFTER ../compose.batch.yaml; all paths resolve relative to infra/.
+# Dedicated local project only. No host ports, named volumes or real credentials.
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: batch_validation
+      POSTGRES_USER: batch_validation
+      POSTGRES_PASSWORD: local_validation_only
+    tmpfs:
+      - /var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U batch_validation -d batch_validation"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4
+    command: ["redis-server", "--requirepass", "local_validation_only", "--save", "", "--appendonly", "no"]
+    tmpfs: [/data]
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=local_validation_only redis-cli ping | grep -qx PONG"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    image: peachtalk-batch-api:173-local-check
+    build:
+      context: ../backend
+      dockerfile: ../infra/docker/backend/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      SPRING_CONFIG_IMPORT: optional:file:/nonexistent-validation.properties
+      DB_HOST: db
+      DB_NAME: batch_validation
+      DB_USERNAME: batch_validation
+      DB_PASSWORD: local_validation_only
+      REDIS_HOST: redis
+      SPRING_DATA_REDIS_PASSWORD: local_validation_only
+      AI_CLIENT: fake
+      AI_GUARDRAIL_CLIENT: fake
+      AI_MEMBER_EVENT_CLIENT: fake
+      STORAGE_TYPE: fake
+      PAYMENT_GATEWAY: fake
+      RENEWAL_ENABLED: "false"
+      FIRST_PAYMENT_RECOVERY_ENABLED: "false"
+    networks: [data]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  batch:
+    restart: "no"
+    environment:
+      AI_CLIENT: fake
+      PUSH_CLIENT: fake
+      PEACHTALK_PROACTIVE_SCANCRON: "-"
+      PEACHTALK_PROACTIVE_SENDCRON: "-"
+    volumes:
+      - type: bind
+        source: ./batch/local
+        target: /run/secrets/batch
+        read_only: true
+        bind:
+          create_host_path: false
+  batch-tests:
+    profiles: ["test"]
+    image: peachtalk-batch-tests:173-local-check
+    build:
+      context: ../backend
+      dockerfile: ../infra/docker/batch/Dockerfile
+      target: build
+    command: ["bash", "./mvnw", "--batch-mode", "--no-transfer-progress", "-pl", "batch", "-am", "test"]
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_CONFIG_IMPORT: file:/run/secrets/batch/batch.properties
+      AI_CLIENT: fake
+      PUSH_CLIENT: fake
+    volumes:
+      - type: bind
+        source: ./batch/local
+        target: /run/secrets/batch
+        read_only: true
+    networks: [data, test-downloads]
+networks:
+  data:
+    internal: true
+  application:
+    internal: true
+  test-downloads:

@@ -1,0 +1,613 @@
+{
+  "measurement": {
+    "start_kst": "2026-11-22T21:55:23.502000+09:00",
+    "duration_seconds": 1800,
+    "vus": 100,
+    "requests": 872168,
+    "rps": 484.53777777777776,
+    "error_rate": 0,
+    "negative": 1,
+    "checks": {
+      "rate": 1,
+      "passes": 42542591,
+      "fails": 0
+    },
+    "latency_ms": {
+      "list": {
+        "p(99)": 31.543592779999965,
+        "avg": 6.88846452245133,
+        "min": 0.042558,
+        "med": 5.058035,
+        "max": 165.455779,
+        "p(95)": 17.555158399999993
+      },
+      "history": {
+        "avg": 4.14301146030517,
+        "min": -28.742807,
+        "med": 3.002354,
+        "max": 138.291263,
+        "p(95)": 10.8878217,
+        "p(99)": 20.386520609999998
+      }
+    },
+    "refresh": {
+      "count": 100,
+      "error_rate": 0,
+      "latency_ms": {
+        "p(95)": 64.4294672,
+        "p(99)": 74.10333493,
+        "avg": 25.029391919999988,
+        "min": 4.021077,
+        "med": 19.7318275,
+        "max": 74.720494
+      },
+      "negative": 0
+    },
+    "resources": {
+      "peachtalk-427-smoke-api-1": {
+        "samples": 892,
+        "cpu_mean_pct": 95.60082959641255,
+        "cpu_max_pct": 505.89,
+        "memory_mean_mib": 841.817600896861,
+        "memory_max_mib": 847.8,
+        "memory_first_mib": 838.5,
+        "memory_last_mib": 847.2
+      },
+      "peachtalk-427-smoke-db-1": {
+        "samples": 892,
+        "cpu_mean_pct": 54.40792600896861,
+        "cpu_max_pct": 255.03,
+        "memory_mean_mib": 473.45840807174886,
+        "memory_max_mib": 479.8,
+        "memory_first_mib": 473.9,
+        "memory_last_mib": 470.7
+      },
+      "peachtalk-427-smoke-redis-1": {
+        "samples": 892,
+        "cpu_mean_pct": 1.0290807174887893,
+        "cpu_max_pct": 10.63,
+        "memory_mean_mib": 13.543262331838566,
+        "memory_max_mib": 16.09,
+        "memory_first_mib": 13.36,
+        "memory_last_mib": 13.16
+      },
+      "peachtalk-427-soak-20261120-100-measure": {
+        "samples": 892,
+        "cpu_mean_pct": 78.87497757847534,
+        "cpu_max_pct": 421.78,
+        "memory_mean_mib": 236.24786995515694,
+        "memory_max_mib": 329.7,
+        "memory_first_mib": 152.9,
+        "memory_last_mib": 325.0
+      }
+    },
+    "buckets": [
+      {
+        "minutes": [
+          0,
+          5
+        ],
+        "requests": 145284,
+        "rps": 484.28,
+        "error_rate": 0,
+        "negative": 0,
+        "latency_ms": {
+          "list": {
+            "avg": 7.043231472919884,
+            "min": 1.859853,
+            "med": 5.513535,
+            "max": 76.033949,
+            "p(95)": 16.735500099999996,
+            "p(99)": 26.563454699999987
+          },
+          "history": {
+            "max": 99.146692,
+            "p(95)": 9.018340199999976,
+            "p(99)": 19.628726560000004,
+            "avg": 4.020425407806919,
+            "min": 1.07121,
+            "med": 3.059327
+          }
+        },
+        "refresh_count": 0,
+        "refresh_ms": null,
+        "resources": {
+          "peachtalk-427-smoke-api-1": {
+            "samples": 148,
+            "cpu_mean_pct": 90.08628378378378,
+            "cpu_max_pct": 197.23,
+            "memory_mean_mib": 840.0452702702703,
+            "memory_max_mib": 841.2,
+            "memory_first_mib": 838.5,
+            "memory_last_mib": 840.7
+          },
+          "peachtalk-427-smoke-db-1": {
+            "samples": 148,
+            "cpu_mean_pct": 50.85033783783784,
+            "cpu_max_pct": 109.09,
+            "memory_mean_mib": 473.8358108108108,
+            "memory_max_mib": 475.5,
+            "memory_first_mib": 473.9,
+            "memory_last_mib": 473.4
+          },
+          "peachtalk-427-smoke-redis-1": {
+            "samples": 148,
+            "cpu_mean_pct": 1.018918918918919,
+            "cpu_max_pct": 6.39,
+            "memory_mean_mib": 13.468581081081082,
+            "memory_max_mib": 14.88,
+            "memory_first_mib": 13.36,
+            "memory_last_mib": 13.55
+          },
+          "peachtalk-427-soak-20261120-100-measure": {
+            "samples": 148,
+            "cpu_mean_pct": 77.35033783783784,
+            "cpu_max_pct": 214.63,
+            "memory_mean_mib": 167.12297297297297,
+            "memory_max_mib": 182.2,
+            "memory_first_mib": 152.9,
+            "memory_last_mib": 180.6
+          }
+        }
+      },
+      {
+        "minutes": [
+          5,
+          10
+        ],
+        "requests": 145148,
+        "rps": 483.82666666666665,
+        "error_rate": 0,
+        "negative": 0,
+        "latency_ms": {
+          "list": {
+            "max": 165.455779,
+            "p(95)": 18.311118450000002,
+            "p(99)": 36.19054715999998,
+            "avg": 7.253289392195754,
+            "min": 1.795634,
+            "med": 5.199716499999999
+          },
+          "history": {
+            "max": 137.956121,
+            "p(95)": 12.376967749999938,
+            "p(99)": 22.40322938000003,
+            "avg": 4.406335372046702,
+            "min": 1.0667,
+            "med": 3.1016880000000002
+          }
+        },
+        "refresh_count": 0,
+        "refresh_ms": null,
+        "resources": {
+          "peachtalk-427-smoke-api-1": {
+            "samples": 148,
+            "cpu_mean_pct": 103.8583108108108,
+            "cpu_max_pct": 456.69,
+            "memory_mean_mib": 840.8222972972973,
+            "memory_max_mib": 841.7,
+            "memory_first_mib": 840.8,
+            "memory_last_mib": 841.1
+          },
+          "peachtalk-427-smoke-db-1": {
+            "samples": 148,
+            "cpu_mean_pct": 58.65837837837838,
+            "cpu_max_pct": 255.03,
+            "memory_mean_mib": 473.89527027027026,
+            "memory_max_mib": 477.0,
+            "memory_first_mib": 473.6,
+            "memory_last_mib": 474.2
+          },
+          "peachtalk-427-smoke-redis-1": {
+            "samples": 148,
+            "cpu_mean_pct": 1.0300675675675677,
+            "cpu_max_pct": 10.63,
+            "memory_mean_mib": 13.555135135135135,
+            "memory_max_mib": 14.8,
+            "memory_first_mib": 13.15,
+            "memory_last_mib": 13.15
+          },
+          "peachtalk-427-soak-20261120-100-measure": {
+            "samples": 148,
+            "cpu_mean_pct": 88.34317567567568,
+            "cpu_max_pct": 421.78,
+            "memory_mean_mib": 195.18648648648647,
+            "memory_max_mib": 224.1,
+            "memory_first_mib": 181.5,
+            "memory_last_mib": 213.1
+          }
+        }
+      },
+      {
+        "minutes": [
+          10,
+          15
+        ],
+        "requests": 145511,
+        "rps": 485.0366666666667,
+        "error_rate": 0,
+        "negative": 0,
+        "latency_ms": {
+          "list": {
+            "p(95)": 17.1194893,
+            "p(99)": 31.127642310000095,
+            "avg": 6.760124191709303,
+            "min": 1.823652,
+            "med": 4.9783545,
+            "max": 98.496335
+          },
+          "history": {
+            "avg": 4.076711980244238,
+            "min": 0.053929,
+            "med": 2.979173,
+            "max": 80.80383,
+            "p(95)": 10.115072399999994,
+            "p(99)": 19.46712883999994
+          }
+        },
+        "refresh_count": 0,
+        "refresh_ms": null,
+        "resources": {
+          "peachtalk-427-smoke-api-1": {
+            "samples": 148,
+            "cpu_mean_pct": 90.53918918918919,
+            "cpu_max_pct": 189.08,
+            "memory_mean_mib": 841.4364864864865,
+            "memory_max_mib": 842.4,
+            "memory_first_mib": 841.5,
+            "memory_last_mib": 841.8
+          },
+          "peachtalk-427-smoke-db-1": {
+            "samples": 148,
+            "cpu_mean_pct": 51.93885135135135,
+            "cpu_max_pct": 105.42,
+            "memory_mean_mib": 473.9837837837838,
+            "memory_max_mib": 479.8,
+            "memory_first_mib": 473.8,
+            "memory_last_mib": 473.7
+          },
+          "peachtalk-427-smoke-redis-1": {
+            "samples": 148,
+            "cpu_mean_pct": 1.05,
+            "cpu_max_pct": 8.52,
+            "memory_mean_mib": 13.548581081081082,
+            "memory_max_mib": 14.48,
+            "memory_first_mib": 13.2,
+            "memory_last_mib": 13.75
+          },
+          "peachtalk-427-soak-20261120-100-measure": {
+            "samples": 148,
+            "cpu_mean_pct": 75.27398648648649,
+            "cpu_max_pct": 181.94,
+            "memory_mean_mib": 221.7668918918919,
+            "memory_max_mib": 247.7,
+            "memory_first_mib": 211.6,
+            "memory_last_mib": 241.9
+          }
+        }
+      },
+      {
+        "minutes": [
+          15,
+          20
+        ],
+        "requests": 145596,
+        "rps": 485.32,
+        "error_rate": 0,
+        "negative": 1,
+        "latency_ms": {
+          "list": {
+            "min": 0.042558,
+            "med": 4.8612635,
+            "max": 95.685437,
+            "p(95)": 17.743096249999983,
+            "p(99)": 31.532192120000055,
+            "avg": 6.688409291538454
+          },
+          "history": {
+            "avg": 4.062590629336182,
+            "min": -28.742807,
+            "med": 2.9278424999999997,
+            "max": 81.01424,
+            "p(95)": 12.07792775,
+            "p(99)": 20.287380150000075
+          }
+        },
+        "refresh_count": 0,
+        "refresh_ms": null,
+        "resources": {
+          "peachtalk-427-smoke-api-1": {
+            "samples": 148,
+            "cpu_mean_pct": 101.6972972972973,
+            "cpu_max_pct": 376.57,
+            "memory_mean_mib": 842.0222972972973,
+            "memory_max_mib": 842.9,
+            "memory_first_mib": 841.3,
+            "memory_last_mib": 842.7
+          },
+          "peachtalk-427-smoke-db-1": {
+            "samples": 148,
+            "cpu_mean_pct": 58.66141891891892,
+            "cpu_max_pct": 200.55,
+            "memory_mean_mib": 473.8635135135135,
+            "memory_max_mib": 476.4,
+            "memory_first_mib": 473.8,
+            "memory_last_mib": 474.5
+          },
+          "peachtalk-427-smoke-redis-1": {
+            "samples": 148,
+            "cpu_mean_pct": 1.0646621621621621,
+            "cpu_max_pct": 8.52,
+            "memory_mean_mib": 13.628783783783783,
+            "memory_max_mib": 16.09,
+            "memory_first_mib": 13.44,
+            "memory_last_mib": 13.61
+          },
+          "peachtalk-427-soak-20261120-100-measure": {
+            "samples": 148,
+            "cpu_mean_pct": 84.61222972972973,
+            "cpu_max_pct": 372.35,
+            "memory_mean_mib": 252.67094594594596,
+            "memory_max_mib": 273.3,
+            "memory_first_mib": 242.0,
+            "memory_last_mib": 266.0
+          }
+        }
+      },
+      {
+        "minutes": [
+          20,
+          25
+        ],
+        "requests": 145445,
+        "rps": 484.81666666666666,
+        "error_rate": 0,
+        "negative": 0,
+        "latency_ms": {
+          "list": {
+            "avg": 6.824019267396441,
+            "min": 1.840684,
+            "med": 5.0346395,
+            "max": 123.0735,
+            "p(95)": 17.40830745,
+            "p(99)": 30.84715488
+          },
+          "history": {
+            "avg": 4.150284791817501,
+            "min": 1.03042,
+            "med": 3.028826,
+            "max": 107.281551,
+            "p(95)": 10.934994999999999,
+            "p(99)": 19.80420231999999
+          }
+        },
+        "refresh_count": 0,
+        "refresh_ms": null,
+        "resources": {
+          "peachtalk-427-smoke-api-1": {
+            "samples": 147,
+            "cpu_mean_pct": 91.80619047619048,
+            "cpu_max_pct": 210.26,
+            "memory_mean_mib": 842.6170068027211,
+            "memory_max_mib": 843.6,
+            "memory_first_mib": 842.2,
+            "memory_last_mib": 842.9
+          },
+          "peachtalk-427-smoke-db-1": {
+            "samples": 147,
+            "cpu_mean_pct": 52.67108843537415,
+            "cpu_max_pct": 128.3,
+            "memory_mean_mib": 473.4680272108844,
+            "memory_max_mib": 478.0,
+            "memory_first_mib": 473.6,
+            "memory_last_mib": 472.7
+          },
+          "peachtalk-427-smoke-redis-1": {
+            "samples": 147,
+            "cpu_mean_pct": 0.9522448979591837,
+            "cpu_max_pct": 3.7,
+            "memory_mean_mib": 13.508163265306122,
+            "memory_max_mib": 14.95,
+            "memory_first_mib": 13.4,
+            "memory_last_mib": 13.14
+          },
+          "peachtalk-427-soak-20261120-100-measure": {
+            "samples": 147,
+            "cpu_mean_pct": 72.81755102040816,
+            "cpu_max_pct": 193.33,
+            "memory_mean_mib": 277.7972789115646,
+            "memory_max_mib": 310.2,
+            "memory_first_mib": 265.6,
+            "memory_last_mib": 300.8
+          }
+        }
+      },
+      {
+        "minutes": [
+          25,
+          30
+        ],
+        "requests": 145184,
+        "rps": 483.94666666666666,
+        "error_rate": 0,
+        "negative": 0,
+        "latency_ms": {
+          "list": {
+            "p(95)": 17.80629949999999,
+            "p(99)": 32.212113819999956,
+            "avg": 6.762512137346762,
+            "min": 1.807763,
+            "med": 4.865562,
+            "max": 143.245288
+          },
+          "history": {
+            "avg": 4.142197818723672,
+            "min": 1.067701,
+            "med": 2.934489,
+            "max": 138.291263,
+            "p(95)": 11.641244199999967,
+            "p(99)": 21.04214311999999
+          }
+        },
+        "refresh_count": 100,
+        "refresh_ms": {
+          "avg": 25.029391919999988,
+          "min": 4.021077,
+          "med": 19.7318275,
+          "max": 74.720494,
+          "p(95)": 64.4294672,
+          "p(99)": 74.10333493
+        },
+        "resources": {
+          "peachtalk-427-smoke-api-1": {
+            "samples": 148,
+            "cpu_mean_pct": 95.75594594594594,
+            "cpu_max_pct": 505.89,
+            "memory_mean_mib": 843.9635135135135,
+            "memory_max_mib": 847.8,
+            "memory_first_mib": 843.1,
+            "memory_last_mib": 847.2
+          },
+          "peachtalk-427-smoke-db-1": {
+            "samples": 148,
+            "cpu_mean_pct": 53.75587837837838,
+            "cpu_max_pct": 159.33,
+            "memory_mean_mib": 471.697972972973,
+            "memory_max_mib": 476.4,
+            "memory_first_mib": 473.0,
+            "memory_last_mib": 470.7
+          },
+          "peachtalk-427-smoke-redis-1": {
+            "samples": 148,
+            "cpu_mean_pct": 1.0713513513513513,
+            "cpu_max_pct": 5.39,
+            "memory_mean_mib": 13.549662162162162,
+            "memory_max_mib": 15.84,
+            "memory_first_mib": 13.57,
+            "memory_last_mib": 13.16
+          },
+          "peachtalk-427-soak-20261120-100-measure": {
+            "samples": 148,
+            "cpu_mean_pct": 75.1352027027027,
+            "cpu_max_pct": 282.82,
+            "memory_mean_mib": 303.0918918918919,
+            "memory_max_mib": 329.7,
+            "memory_first_mib": 301.1,
+            "memory_last_mib": 325.0
+          }
+        }
+      }
+    ],
+    "thresholds_passed": true
+  },
+  "metadata": {
+    "before": {
+      "members": 50,
+      "rooms": 150,
+      "messages": 150000,
+      "messages_md5": "62b1a2226b7827f7eaf4d8802635e683",
+      "rooms_md5": "529029d6b37c46b456c1363b450dd561"
+    },
+    "image": "sha256:b155c2e6f5f28b3645e189863af58e37158e843d2bb51a14500d41ffb157671c",
+    "warmup_seconds": 60,
+    "measurement_seconds": 1800,
+    "vus": 100,
+    "refresh_policy": "60 seconds before JWT exp",
+    "after": {
+      "members": 50,
+      "rooms": 150,
+      "messages": 150000,
+      "messages_md5": "62b1a2226b7827f7eaf4d8802635e683",
+      "rooms_md5": "529029d6b37c46b456c1363b450dd561"
+    },
+    "unchanged": true
+  },
+  "comparison": {
+    "rps_first_to_last_pct": -0.06883070400043323,
+    "k6_memory_first_bucket_mean_mib": 167.12297297297297,
+    "k6_memory_last_bucket_mean_mib": 303.0918918918919
+  },
+  "fixture_sha256": "502bb6be0a79ee0024b1bf6826d6f9e2fdf15ee14b6271663749c9753d08ebc4",
+  "baseline_100vu": {
+    "vus": 100,
+    "window_start_ms": 1795152743593,
+    "measurement_seconds": 300,
+    "requests": 146000,
+    "rps": 486.6666666666667,
+    "http_error_rate": 0,
+    "negative_timing_samples": 0,
+    "session_logins": 100,
+    "list_requests": 36500,
+    "history_requests": 109500,
+    "session_login_ms": {
+      "avg": 58.67593006,
+      "min": 55.798306,
+      "med": 58.031538,
+      "max": 70.821511,
+      "p(95)": 62.97782014999999,
+      "p(99)": 68.85831229000001
+    },
+    "checks": {
+      "rate": 1,
+      "passes": 7137201,
+      "fails": 0
+    },
+    "latency_ms": {
+      "list": {
+        "max": 118.188118,
+        "p(95)": 14.881443699999965,
+        "p(99)": 20.95785536000001,
+        "avg": 7.183330628685001,
+        "min": 1.935102,
+        "med": 6.0840345
+      },
+      "history": {
+        "avg": 2.9409618440912872,
+        "min": 1.049041,
+        "med": 2.3634905,
+        "max": 45.594606,
+        "p(95)": 6.403940999999996,
+        "p(99)": 10.252556929999983
+      }
+    },
+    "resources": {
+      "peachtalk-427-scale-shared-20261120-100-measure": {
+        "samples": 148,
+        "cpu_mean_pct": 57.175135135135136,
+        "cpu_max_pct": 74.98,
+        "memory_mean_mib": 141.88108108108108,
+        "memory_max_mib": 167.8,
+        "memory_first_mib": 114.4,
+        "memory_last_mib": 150.2
+      },
+      "peachtalk-427-smoke-api-1": {
+        "samples": 148,
+        "cpu_mean_pct": 65.72695945945947,
+        "cpu_max_pct": 90.97,
+        "memory_mean_mib": 768.6770270270271,
+        "memory_max_mib": 769.8,
+        "memory_first_mib": 767.4,
+        "memory_last_mib": 769.2
+      },
+      "peachtalk-427-smoke-db-1": {
+        "samples": 148,
+        "cpu_mean_pct": 39.0622972972973,
+        "cpu_max_pct": 54.58,
+        "memory_mean_mib": 475.4939189189189,
+        "memory_max_mib": 481.2,
+        "memory_first_mib": 475.4,
+        "memory_last_mib": 475.2
+      },
+      "peachtalk-427-smoke-redis-1": {
+        "samples": 148,
+        "cpu_mean_pct": 0.9069594594594594,
+        "cpu_max_pct": 3.52,
+        "memory_mean_mib": 13.51554054054054,
+        "memory_max_mib": 14.45,
+        "memory_first_mib": 12.85,
+        "memory_last_mib": 13.3
+      }
+    },
+    "thresholds_passed": true
+  }
+}

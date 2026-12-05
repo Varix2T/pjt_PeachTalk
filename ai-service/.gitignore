@@ -1,0 +1,25 @@
+# 가상환경
+.venv/
+
+# Python 실행 캐시
+__pycache__/
+*.pyc
+
+# 테스트 캐시
+.pytest_cache/
+
+# 환경변수(API 키·DB 비밀번호)
+.env
+
+# 가드레일 실행 기록(로컬 보관)
+app/guardrail/report/
+
+# 임베딩 거리 측정 원본 벡터(크고 재생성 가능). 보고서 .md만 올린다 (S15P31C109-82)
+eval/results/*.json
+
+# 평가 실행 도구의 채점표·재생 원본(답변 원문 포함). 요약 .md만 올린다 (S15P31C109-83)
+eval/results/*.csv
+eval/results/*.jsonl
+
+# 운영 확인 도구가 띄운 워커의 로그 (S15P31C109-264)
+eval/results/*.log

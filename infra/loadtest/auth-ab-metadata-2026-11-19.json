@@ -1,0 +1,61 @@
+{
+  "database_before": {
+    "members": 11,
+    "conversations": 31,
+    "messages": 30013,
+    "message_fingerprint": "f1dbe22675ad9ba32683a32ffa2cf0ca",
+    "conversation_fingerprint": "738d510c255d35253d44bc98d5345f19"
+  },
+  "fixture_sha256": "748a34c3afced60aef7e1736a704342bc6c82eb8ffee3969f3ae832a7182d12c",
+  "sequence": [
+    {
+      "vus": 1,
+      "mode": "reuse",
+      "redis_keys_before_warmup": 0,
+      "redis_keys_before_measure": 1,
+      "redis_keys_after_measure": 2,
+      "database_unchanged": true
+    },
+    {
+      "vus": 1,
+      "mode": "repeat",
+      "redis_keys_before_warmup": 0,
+      "redis_keys_before_measure": 34,
+      "redis_keys_after_measure": 170,
+      "database_unchanged": true
+    },
+    {
+      "vus": 5,
+      "mode": "repeat",
+      "redis_keys_before_warmup": 0,
+      "redis_keys_before_measure": 175,
+      "redis_keys_after_measure": 865,
+      "database_unchanged": true
+    },
+    {
+      "vus": 5,
+      "mode": "reuse",
+      "redis_keys_before_warmup": 0,
+      "redis_keys_before_measure": 5,
+      "redis_keys_after_measure": 10,
+      "database_unchanged": true
+    },
+    {
+      "vus": 10,
+      "mode": "reuse",
+      "redis_keys_before_warmup": 0,
+      "redis_keys_before_measure": 10,
+      "redis_keys_after_measure": 20,
+      "database_unchanged": true
+    },
+    {
+      "vus": 10,
+      "mode": "repeat",
+      "redis_keys_before_warmup": 0,
+      "redis_keys_before_measure": 350,
+      "redis_keys_after_measure": 1720,
+      "database_unchanged": true
+    }
+  ],
+  "api_image": "sha256:b155c2e6f5f28b3645e189863af58e37158e843d2bb51a14500d41ffb157671c"
+}
