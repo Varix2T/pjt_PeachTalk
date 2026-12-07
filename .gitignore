@@ -28,3 +28,9 @@ CLAUDE.local.md
 /infra/backup/**/*.rdb
 /infra/backup/**/*.aof
 /infra/backup/**/appendonly.aof.manifest
+
+# API 키를 담는 개인·서버 환경 파일
+.env
+.env.*
+!.env.example
+ai.env
